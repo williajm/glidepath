@@ -10,7 +10,7 @@ the user's own statement).
 
 The persona extends the §4.5 golden scenario: a 35-year-old on a
 £52,000 salary targeting retirement at 62, with a workplace DC pension
-(net pay, employer-matched, growing with earnings), a stocks & shares
+(net pay, employer-matched, growing with earnings by default), a stocks & shares
 ISA, a mid-career state pension forecast, and a £24,000 net spending
 need in today's money. The numbers are tuned so the plan holds
 together — the deterministic projection meets every period's need and
@@ -39,7 +39,6 @@ _WORKPLACE_DC = {
     "employee_contribution": "4200",
     "employer_contribution": "3150",
     "relief_mechanic": "net_pay",
-    "escalation": "earnings",
 }
 # The ISA saving is £400/month — deliberately neither the £4,000 LISA
 # allowance nor the £5,000 savings starting-rate limit either side of it.
