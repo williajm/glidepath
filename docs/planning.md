@@ -894,11 +894,12 @@ leaves the bare Simple view.
 
 **Decision: a workplace pension's contributions grow with earnings
 unless set otherwise** (#238). The escalation choice is advanced, so
-Simple never shows it, and a blank one meant contributions fixed in
-*nominal* terms — eroded by inflation over a working life, which
-understates the pension of anyone still saving (on the launch
-persona's 27 working years, fixed contributions cut the seeded
-1,000-path success rate from 72.5% to 63.3%). A blank escalation on a
+Simple hides it while blank, and a blank one meant contributions
+fixed in *nominal* terms — right for a flat cash amount, but eroded
+by inflation over a working life for contributions that rise with
+pay, which understates the pension (on the launch persona's 27
+working years, fixed contributions cut the seeded 1,000-path success
+rate from 72.5% to 63.3%). A blank escalation on a
 workplace pension now grows its contributions with the earnings-growth
 assumption: they are usually a percentage of pay, and the salary they
 come from already grows by it. On any other account a blank stays a
@@ -915,7 +916,15 @@ itself, and the inspector shows each schedule's escalation.
 **Saved plans:** no migration and no schema change — a saved
 workplace pension with fixed contributions reopens with "Fixed
 amount" chosen, a field holding a value, so Simple shows it and the
-plan projects exactly as before. **Rejected:** making a missing
+plan projects exactly as before. **Accepted cost:** a reopened
+workplace pension growing with earnings renders blank, whether that
+was chosen or the default, so changing the account's kind to another
+leaves a blank that takes the new kind's default — fixed — as a blank
+already does before any save; in Simple the field stays hidden.
+Rendering earnings growth explicitly would show the advanced field in
+Simple on every reopened workplace pension, and keeping the saved
+setting across a kind change would make the parse depend on save
+history, both to cover a rare edit. **Rejected:** making a missing
 escalation mean earnings growth in the domain, with a plan-document
 migration recording "fixed" — more schema for the same outcome, as
 with the State Pension above; showing the escalation in Simple — one

@@ -44,9 +44,10 @@ in the release PR and becomes the GitHub Release notes verbatim.
 - A workplace pension's contributions now grow with earnings unless
   you choose "Fixed amount" (Detailed, under the account's "More
   options"). A blank escalation used to keep them at the same cash
-  amount every year, which inflation erodes, and the Simple view hides
-  that choice, so anyone saving through Simple had their pension
-  understated. Other accounts still stay fixed unless you choose
+  amount every year, and the Simple view hides that choice while it
+  is blank, so where contributions rise with pay, as a percentage of
+  salary does, Simple understated the pension. Other accounts still
+  stay fixed unless you choose
   "Grows with earnings". Saved plans are unchanged: a saved workplace
   pension with fixed contributions opens with "Fixed amount" chosen,
   and Simple shows it (#238).
