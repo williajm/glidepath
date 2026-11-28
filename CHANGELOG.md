@@ -7,7 +7,15 @@ recent release first. The format follows
 process in `docs/planning.md` §4.10). Each release's section is curated
 in the release PR and becomes the GitHub Release notes verbatim.
 
-## [Unreleased]
+## [1.2.0] - 2026-11-28
+
+The facts form gets a Simple view. New users start with only who they
+are and what they have (date of birth, tax residency, retirement age,
+salary and their accounts), and Detailed holds everything else. The
+form is now split into steps, accounts show as one-line cards, and a
+person without a State Pension forecast is assumed to get the full new
+State Pension, labelled as an assumption. Plan files saved by 1.1.x
+(document schema v9) open unchanged and project as they did before.
 
 ### Added
 
