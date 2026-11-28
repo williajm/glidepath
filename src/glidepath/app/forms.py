@@ -672,6 +672,8 @@ _RELIEF_MECHANICS: Mapping[str, ReliefMechanic] = {
 _ESCALATIONS: Mapping[str, AssumptionKey] = {
     "earnings": AssumptionKey.EARNINGS_GROWTH_REAL,
 }
+_FIXED_ESCALATION = "fixed"
+"""The escalation choice for contributions fixed in nominal terms (#238)."""
 _REVALUATION_REFERENCES: Mapping[str, RevaluationReference] = {
     "cpi": RevaluationReference.CPI,
     "fixed": RevaluationReference.FIXED,
@@ -1049,6 +1051,42 @@ def _resolved_relief(
     return None
 
 
+def _default_escalation(kind: WrapperKindId | None) -> AssumptionKey | None:
+    """What a blank escalation choice means for ``kind`` (§4.13, #238).
+
+    A workplace pension's contributions grow with earnings: they are
+    usually a percentage of pay, and the salary they come from grows by
+    the same assumption. Any other account's stay a fixed amount.
+    """
+    return AssumptionKey.EARNINGS_GROWTH_REAL if kind == WORKPLACE_DC_KIND else None
+
+
+def _resolved_escalation(
+    reader: _SectionReader, kind: WrapperKindId | None
+) -> AssumptionKey | None:
+    """The assumption the contributions grow by; ``None`` keeps them fixed."""
+    text = reader.raw("escalation")
+    if text == _FIXED_ESCALATION:
+        return None
+    if not text:
+        return _default_escalation(kind)
+    return reader.choice("escalation", _ESCALATIONS)
+
+
+def _escalation_choice(kind: WrapperKindId, escalation: AssumptionKey | None) -> str:
+    """A schedule's escalation as the form's choice token.
+
+    The kind's default renders blank, so it stays hidden in Simple; a
+    workplace pension fixed in nominal terms renders as the explicit
+    "Fixed amount", which keeps a saved plan's result (#238).
+    """
+    if escalation == _default_escalation(kind):
+        return ""
+    if escalation is None:
+        return _FIXED_ESCALATION
+    return _ESCALATION_KEYS[escalation]
+
+
 def _contributions_from(
     reader: _SectionReader, kind: WrapperKindId | None
 ) -> ContributionSchedule | None:
@@ -1056,9 +1094,9 @@ def _contributions_from(
     employee = reader.money("employee_contribution")
     employer = reader.fact_of(reader.money("employer_contribution"))
     relief = reader.choice("relief_mechanic", _RELIEF_MECHANICS)
-    escalation = reader.choice("escalation", _ESCALATIONS)
+    escalation = _resolved_escalation(reader, kind)
     if employee is None:
-        if employer is not None or relief is not None or escalation is not None:
+        if employer is not None or relief is not None or reader.raw("escalation"):
             reader.error("employee_contribution", _CONTRIBUTIONS_NEED_EMPLOYEE)
         return None
     relief = _resolved_relief(reader, kind, relief)
@@ -1790,9 +1828,7 @@ def _wrapper_values(wrapper: Wrapper, owner: int) -> dict[str, str]:
             if relief is None or relief == _sole_relief_mechanic(wrapper.kind)
             else _RELIEF_KEYS[relief]
         )
-        values["escalation"] = (
-            "" if escalation is None else _ESCALATION_KEYS[escalation]
-        )
+        values["escalation"] = _escalation_choice(wrapper.kind, escalation)
     return values
 
 
@@ -2496,8 +2532,18 @@ def _wrapper_section() -> SectionSpec:
                 kind=FieldKind.CHOICE,
                 level=FieldLevel.ADVANCED,
                 choices=(
-                    ChoiceOption(value="", label="Fixed amount"),
+                    ChoiceOption(
+                        value="",
+                        label=(
+                            "Not set (a workplace pension grows with"
+                            " earnings; other accounts stay fixed)"
+                        ),
+                    ),
                     ChoiceOption(value="earnings", label="Grows with earnings"),
+                    ChoiceOption(
+                        value=_FIXED_ESCALATION,
+                        label="Fixed amount (the same cash each year)",
+                    ),
                 ),
             ),
         ),

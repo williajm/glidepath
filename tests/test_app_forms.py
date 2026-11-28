@@ -1494,6 +1494,109 @@ class TestReliefResolution:
         assert contributions.relief_mechanic is None
 
 
+class TestEscalationResolution:
+    """A blank escalation grows a workplace pension with earnings (#238)."""
+
+    @staticmethod
+    def _wrapper(kind: str, escalation: str = "") -> dict[str, str]:
+        """One account with a contribution and the given escalation choice."""
+        relief = "net_pay" if kind == str(WORKPLACE_DC_KIND) else ""
+        return {
+            "kind": kind,
+            "balance": "10000",
+            "employee_contribution": "2000",
+            "relief_mechanic": relief,
+            "escalation": escalation,
+        }
+
+    @staticmethod
+    def _escalation(row: dict[str, str]) -> AssumptionKey | None:
+        """The escalation the parsed account's contributions carry."""
+        household = parse(form_data(person_values(), wrappers=(row,)))
+        contributions = household.persons[0].wrappers[0].contributions
+        assert contributions is not None
+        return contributions.escalation
+
+    def test_a_blank_workplace_escalation_grows_with_earnings(self) -> None:
+        """Regression (#238): Simple hides the choice, so blank must not be fixed.
+
+        A blank escalation meant contributions fixed in nominal terms,
+        which inflation erodes — understating the pension of anyone
+        saving through the Simple view.
+        """
+        row = self._wrapper(str(WORKPLACE_DC_KIND))
+        assert self._escalation(row) is AssumptionKey.EARNINGS_GROWTH_REAL
+
+    @pytest.mark.parametrize("kind", [SIPP_KIND, ISA_KIND, CASH_KIND])
+    def test_other_accounts_stay_fixed_when_blank(self, kind: WrapperKindId) -> None:
+        """Only a workplace pension's contributions follow pay by default."""
+        assert self._escalation(self._wrapper(str(kind))) is None
+
+    def test_fixed_amount_keeps_a_workplace_pension_fixed(self) -> None:
+        """The explicit choice overrides the workplace default."""
+        row = self._wrapper(str(WORKPLACE_DC_KIND), "fixed")
+        assert self._escalation(row) is None
+
+    def test_any_account_can_grow_with_earnings(self) -> None:
+        """Choosing earnings growth still works on a kind fixed by default."""
+        row = self._wrapper(str(ISA_KIND), "earnings")
+        assert self._escalation(row) is AssumptionKey.EARNINGS_GROWTH_REAL
+
+    @pytest.mark.parametrize(
+        ("kind", "escalation", "rendered"),
+        [
+            (WORKPLACE_DC_KIND, "", ""),
+            (WORKPLACE_DC_KIND, "earnings", ""),
+            (WORKPLACE_DC_KIND, "fixed", "fixed"),
+            (ISA_KIND, "", ""),
+            (ISA_KIND, "fixed", ""),
+            (ISA_KIND, "earnings", "earnings"),
+        ],
+    )
+    def test_the_kind_default_renders_blank(
+        self, kind: WrapperKindId, escalation: str, rendered: str
+    ) -> None:
+        """Only a departure from the kind's default renders as a choice.
+
+        A saved workplace pension with fixed contributions reopens as
+        "Fixed amount" — a field holding a value, so Simple shows it —
+        and so keeps the result it was saved with.
+        """
+        household = parse(
+            form_data(person_values(), wrappers=(self._wrapper(str(kind), escalation),))
+        )
+        rendered_form = facts_form_data_from_household(household)
+        [row] = rendered_form.wrappers
+        assert row["escalation"] == rendered
+        result = parse_facts_form(
+            rendered_form, recorded_on=RECORDED, today=TODAY, previous=household
+        )
+        assert result.errors == ()
+        assert result.household == household
+
+    def test_fixed_without_a_contribution_errors(self) -> None:
+        """A chosen escalation with nothing to escalate is not dropped silently."""
+        row = {
+            "kind": str(WORKPLACE_DC_KIND),
+            "balance": "10000",
+            "escalation": "fixed",
+        }
+        result = parse_facts_form(
+            form_data(person_values(), wrappers=(row,)),
+            recorded_on=RECORDED,
+            today=TODAY,
+        )
+        assert result.household is None
+        [error] = result.errors
+        assert error.field_key == "employee_contribution"
+
+    def test_a_blank_escalation_without_a_contribution_is_untouched(self) -> None:
+        """The workplace default alone does not make a contribution schedule."""
+        row = {"kind": str(WORKPLACE_DC_KIND), "balance": "10000"}
+        household = parse(form_data(person_values(), wrappers=(row,)))
+        assert household.persons[0].wrappers[0].contributions is None
+
+
 class TestStatePensionParsing:
     """A blank section assumes the full rate; leaving it out is explicit."""
 

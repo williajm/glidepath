@@ -883,15 +883,53 @@ and overriding the user's chosen view is surprising.
 users start in Simple. The chosen view is remembered in the local
 settings file that holds the disclaimer acknowledgement and the last
 plan path (`app/firstrun.py`), not in the plan document, so the view
-adds nothing to the plan schema. The §4.9 launch example is
-unchanged: it keeps its spending need and State Pension forecast — a
-demonstration without a spending need would show no drawdown and no
-failing paths — and its workplace pension's contribution escalation,
-because a blank escalation means contributions fixed in *nominal*
-terms, which inflation would erode over the persona's 27 working
-years (dropping it cut the seeded 1,000-path success rate from 72.5%
-to 63.3%). On the example, Simple shows those three fields because
-they hold values; clearing the form leaves the bare Simple view.
+adds nothing to the plan schema. The §4.9 launch example keeps its
+spending need and State Pension forecast — a demonstration without a
+spending need would show no drawdown and no failing paths — and its
+workplace pension's contributions still grow with earnings, now
+through a blank escalation's meaning (next decision) rather than an
+explicit choice, so its results are unchanged. On the example, Simple
+shows those two fields because they hold values; clearing the form
+leaves the bare Simple view.
+
+**Decision: a workplace pension's contributions grow with earnings
+unless set otherwise** (#238). The escalation choice is advanced, so
+Simple hides it while blank, and a blank one meant contributions
+fixed in *nominal* terms — right for a flat cash amount, but eroded
+by inflation over a working life for contributions that rise with
+pay, which understates the pension (on the launch persona's 27
+working years, fixed contributions cut the seeded 1,000-path success
+rate from 72.5% to 63.3%). A blank escalation on a
+workplace pension now grows its contributions with the earnings-growth
+assumption: they are usually a percentage of pay, and the salary they
+come from already grows by it. On any other account a blank stays a
+fixed amount — SIPP and ISA saving is usually a sum the saver sets —
+and "Grows with earnings" remains a choice there. An explicit "Fixed
+amount" choice keeps a workplace pension fixed. **Representation:**
+the form's, not the plan's — a schedule without an escalation is
+still fixed in the domain and the plan document; the form fills the
+kind's default for a blank choice when parsed, as it fills a SIPP's
+relief mechanic, and renders a schedule matching its kind's default
+as blank. The default is the form's reading of a blank, not an
+assumption record: the growth rate is the earnings-growth assumption
+itself, and the inspector shows each schedule's escalation.
+**Saved plans:** no migration and no schema change — a saved
+workplace pension with fixed contributions reopens with "Fixed
+amount" chosen, a field holding a value, so Simple shows it and the
+plan projects exactly as before. **Accepted cost:** a reopened
+workplace pension growing with earnings renders blank, whether that
+was chosen or the default, so changing the account's kind to another
+leaves a blank that takes the new kind's default — fixed — as a blank
+already does before any save; in Simple the field stays hidden.
+Rendering earnings growth explicitly would show the advanced field in
+Simple on every reopened workplace pension, and keeping the saved
+setting across a kind change would make the parse depend on save
+history, both to cover a rare edit. **Rejected:** making a missing
+escalation mean earnings growth in the domain, with a plan-document
+migration recording "fixed" — more schema for the same outcome, as
+with the State Pension above; showing the escalation in Simple — one
+more field that most people would leave at its default; a Simple note
+alone — it names the understatement without removing it.
 
 **Decision: a form, not a grid.** In both views:
 
@@ -3005,6 +3043,14 @@ widgets in `glidepath.gui` stay thin so a web shell can be added later.
   writes none; a protected payment still needs a forecast; saved plans
   project exactly as before with no migration (§4.13, superseding in
   part §5.1/#97).*
+- [x] 11.6 Workplace pension contributions grow with earnings by
+  default — *a blank escalation on a workplace pension parses as the
+  earnings-growth assumption, any other kind's as fixed; the choice
+  gains an explicit "Fixed amount", and a schedule matching its kind's
+  default renders blank; saved plans keep their results with no
+  migration (a saved fixed workplace pension reopens as "Fixed
+  amount"); the launch example drops its now-redundant explicit
+  escalation (§4.13, #238).*
 
 ## 9. Open questions
 
