@@ -818,7 +818,8 @@ with no forecast now gets a default assumption instead of no State
 Pension: the full new State Pension weekly rate from the tax-year
 data file, starting at the State Pension age `age_rules.toml` gives
 for their date of birth, scaled by `state_pension.default_fraction`
-(default 1) and uprated by the existing uprating assumption. The run
+(default 1). Each tax year uses its published rate where available
+and the uprating assumption otherwise. The run
 records it on its provenance (`AssumedStatePension`), it shows in
 "Stated vs assumed", and the outlook card names it ("assumed full
 State Pension (no forecast entered)"). Entering a forecast replaces
@@ -1258,7 +1259,10 @@ published in the tax-year file for the latest tax year starting on or
 before the run's `today`, scaled by `state_pension.default_fraction`,
 uprated by one whole year of the uprating rule per tax year since, and
 recorded on the run's provenance as an `AssumedStatePension` so every
-screen names it; a person with no record has no state pension. The
+screen names it. At each subsequent tax-year boundary, a published full
+rate takes effect at the same assumed fraction. For years without a
+published rate, the engine applies the uprating assumption to the
+previous year's amount. A person with no record has no state pension. The
 facts form writes a forecast-less record for a blank section and no
 record only for the explicit leave-out choice; pre-#97 plans that
 stored qualifying years migrate by dropping those fields and now take

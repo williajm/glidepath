@@ -172,11 +172,14 @@ class FullRateEntitlement:
     ``entitlement`` carries the start date and deferral uplift the
     record earns, with the full rate as its policy-uprated amount and
     no CPI-only slice; ``rate`` is the published rate it was built from,
-    in the rates of ``rate.rates_from``.
+    in the rates of ``rate.rates_from``. Later published annual amounts
+    apply at their period starts, before the person's fraction or
+    deferral increment.
     """
 
     entitlement: StatePensionEntitlement
     rate: StatePensionRate
+    future_annual_amounts: tuple[tuple[date, Money], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

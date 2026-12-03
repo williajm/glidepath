@@ -8,8 +8,11 @@ version) through the real UK region.
 """
 
 import pickle
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from decimal import Decimal
+
+import pytest
 
 from factories import money_fact
 from glidepath.core import (
@@ -26,6 +29,7 @@ from glidepath.core import (
     ReliefMechanic,
     RunConfig,
     SpendingPlan,
+    StatePensionRecord,
     Wrapper,
     run,
 )
@@ -191,6 +195,28 @@ def retiree_household(spending: str, balances_as_of: date = AS_OF) -> Household:
 
 class TestUkEndToEnd:
     """First full-pipeline runs through the real UK region."""
+
+    @pytest.mark.parametrize("today", [date(2027, 4, 5), date(2027, 4, 6)])
+    def test_assumed_state_pension_uses_the_published_rate(self, today: date) -> None:
+        """Both starts pay the published full rate in 2027/28, then uprate it."""
+        household = retiree_household("0")
+        record = StatePensionRecord(
+            forecast_weekly_amount=None,
+            protected_payment=None,
+            deferral_years=Decision(value=Decimal(0), recorded_on=RECORDED),
+        )
+        retiree = replace(household.persons[0], state_pension=record)
+        assumptions = default_assumption_set()
+        result = run(
+            replace(household, persons=(retiree,)),
+            assumptions,
+            uk_region(future_years_extension(assumptions)),
+            RunConfig(today=today, horizon_end=date(2029, 4, 5)),
+        )
+
+        published, projected = result.snapshots[-2:]
+        assert published.persons[0].state_pension_income == Money(Decimal("13036.40"))
+        assert projected.persons[0].state_pension_income == Money(Decimal("13362.31"))
 
     def test_accumulation_run_over_three_tax_years(self) -> None:
         """Contributions, relief, fees, and growth flow through UK rules.
