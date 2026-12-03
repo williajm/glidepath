@@ -7,7 +7,7 @@
 Contents: [1 Vision](#1-vision-and-product-principles) ·
 [2 Scope](#2-scope) · [3 Architecture](#3-architecture) ·
 [4 Decisions](#4-decision-records) ·
-[5 Design](#5-design) · [6 Verified figures](#6-verified-uk-policy-figures-202627) ·
+[5 Design](#5-design) · [6 Verified figures](#6-verified-uk-policy-figures-202627-and-202728) ·
 [7 Default assumptions](#7-default-assumptions) ·
 [8 Roadmap](#8-phased-roadmap--issue-basis) ·
 [9 Open questions](#9-open-questions)
@@ -1835,7 +1835,7 @@ from the recorded inputs (and seed, under a Monte Carlo basis) alone.
 
 Location: `src/glidepath/regions/uk/data/`, loaded via
 `importlib.resources` + stdlib `tomllib`. One file per tax year
-(`tax_year_2026_27.toml`), plus effective-dated `age_rules.toml`,
+(`tax_year_YYYY_YY.toml`), plus effective-dated `age_rules.toml`,
 `assumptions_default.toml` (machine mirror of §7; a doc-sync test keeps
 them aligned), and `returns_history.toml` (the 9.18 historical return
 series: nominal annual rates per calendar year, contiguous, regenerated
@@ -2061,11 +2061,25 @@ quoting (the §7 table's joint factor is the joint-life 50% product's
 relativity, so this records what the price already meant rather than
 guessing among the §6 options).
 
-## 6. Verified UK policy figures (2026/27)
+## 6. Verified UK policy figures (2026/27 and 2027/28)
 
-All verified **2026-08-01** from live-fetched primary pages (gov.uk / HMRC
-manuals / DWP / OBR / FCA) — no figures from model training data. These
-become the Phase 2 data files.
+The 2026/27 figures below were first verified on 1 August 2026.
+The 2027/28 file was verified on **3 December 2026**. Each tax-year
+file records the primary sources for its figures.
+
+### 2027/28 Budget update
+
+| Figure | 2027/28 value | Source |
+| --- | --- | --- |
+| Scottish tax on earnings and pensions | The draft motion gives cumulative **taxable income after allowances**. Starter 19% to £4,106, Basic 20% to £17,547, Intermediate 21% to £31,092, Higher 42% to £62,430, Advanced 45% to £125,140, then Top 48%. | [Draft Scottish Rate Resolution, 3 December](https://www.gov.scot/publications/scottish-rate-resolution-2027-2028-draft-motion-explanatory-note/) |
+| UK savings income | Basic 24%, higher 44%, additional 49% above the applicable nil-rate amounts. The starting-rate limit is £5,000 and the personal savings allowances are £1,000 / £500 / £0. | [HMRC Budget 2026 Annex A](https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances), [HMRC savings allowances](https://www.gov.uk/apply-tax-free-interest-on-savings/how-much-is-tax-free) |
+| Full new State Pension | DWP proposes **£250.70/week** (£13,036.40 over 52 weeks). This is the default for someone without a DWP forecast. | [DWP proposed rates, 11 November](https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028) |
+
+The 2026/27 values below also apply in 2027/28 for the rUK income tax
+schedule, the Personal Allowance and taper, Marriage Allowance, dividends,
+pension tax relief and ISA allowances. The Scottish Marriage Allowance
+recipient can pay up to the intermediate rate. The Lifetime ISA charge on
+unauthorised withdrawals is 25%. [HMRC Budget 2026 Annex A](https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances), [Marriage Allowance](https://www.gov.uk/marriage-allowance), [Lifetime ISA withdrawals](https://www.gov.uk/lifetime-isa/withdrawing-money-from-your-lifetime-isa).
 
 ### Income tax (rUK)
 
@@ -2081,7 +2095,7 @@ become the Phase 2 data files.
 | Starting rate for savings limit | £5,000 (2026/27–2030/31) | [Budget 2025 OOTLAR](https://www.gov.uk/government/publications/budget-2025-overview-of-tax-legislation-and-rates-ootlar/budget-2025-overview-of-tax-legislation-and-rates-ootlar) |
 | Marriage allowance | £1,260 transferable (max £252/yr) | [gov.uk/marriage-allowance](https://www.gov.uk/marriage-allowance) — current, not year-stamped; arithmetically fixed while PA frozen |
 
-### Income tax (Scotland — non-savings/non-dividend income)
+### Income tax (Scotland, 2026/27 non-savings/non-dividend income)
 
 | Band | Rate | Taxable income above PA | Source |
 | --- | --- | --- | --- |
@@ -2108,7 +2122,7 @@ separately (§5.3, §7).
 | --- | --- | --- |
 | Dividend rates +2ppt: ordinary 10.75%, upper 35.75% (additional 39.35% unchanged) | **2026/27 (in force)** | [Budget 2025 OOTLAR](https://www.gov.uk/government/publications/budget-2025-overview-of-tax-legislation-and-rates-ootlar/budget-2025-overview-of-tax-legislation-and-rates-ootlar) |
 | Savings income rates 24% / 44% / 49% (Budget 2025 set 22/42/47; Budget 2026 adds a further 2ppt) | 6 April 2027 | [Budget 2026 OOTLAR](https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar) |
-| Separate property income rates 24% / 44% / 49% (England, Wales and NI; Scotland and Wales may set their own) | 6 April 2027 | same |
+| Separate property income rates. The UK Budget sets 24% / 44% / 49%. Scotland proposes 25% / 26% / 27% / 48% / 51% / 54%. Property income is outside the current model. | 6 April 2027 | [HMRC Annex A](https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances), [draft Scottish Rate Resolution](https://www.gov.scot/publications/scottish-rate-resolution-2027-2028-draft-motion-explanatory-note/) |
 | ~~Cash ISA limit £12,000 for under-65s~~ — reversed at Budget 2026: the cash ISA limit stays £20,000 | withdrawn | [ISA reform factsheet](https://www.gov.uk/government/publications/fiscal-events-2026-factsheets/isa-reform-2027-anti-circumvention-rules-factsheet) (original); [Budget 2026](https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html) (reversal) |
 | Pension Tax Allowance: a tax reduction of 20% × (full new State Pension − PA) for those at or reaching State Pension age in the year, withdrawn £1 per £3 of total income above £13,037 and nil from £13,319 (2027/28 figures); not yet modelled (#224) | 6 April 2027 – 5 April 2030 | [Budget 2026 OOTLAR](https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/budget-2026-overview-of-tax-legislation-and-rates-ootlar); [PTA explainer](https://www.gov.uk/government/publications/pension-tax-allowance-explainer/pension-tax-allowance-explainer) |
 | NICs on salary-sacrificed pension contributions above £2,000/yr | April 2029 | [Employer Bulletin Dec 2025](https://www.gov.uk/government/publications/employer-bulletin-december-2025/december-2025-issue-of-the-employer-bulletin) |
@@ -2195,8 +2209,8 @@ these figures back the §4.11 decision record and become data keys as the
 Every row is a shipped default the user can override; each carries its
 basis. Recorded 2026-08-01 (the `yield.*` rows and the annuity
 age-adjustment table 2026-08-03; the couples survivor rows
-2026-08-12; the state pension uprating basis 2026-10-28). This table
-is the human-readable
+2026-08-12; the state pension uprating basis 2026-10-28, and the Scottish
+threshold policy 2026-12-03). This table is the human-readable
 mirror of `regions/uk/data/assumptions_default.toml` (doc-sync test in
 Phase 2). Announced-policy items in §6 are *facts*; these are estimates.
 
@@ -2228,7 +2242,7 @@ Phase 2). Announced-policy items in §6 are *facts*; these are estimates.
 | `horizon.planning_age` | 95 | ~1-in-4 longevity risk at 65 per ONS cohort life expectancy ([ONS calculator](https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/healthandlifeexpectancies/articles/lifeexpectancycalculator/2019-06-07); exact values from 2024-based cohort tables at implementation) |
 | `glidepath.default_shape` | 80/20 equity/bonds until 15 years to retirement, then linear de-risk to 40/60 at retirement, held through drawdown | Typical UK target-date/lifestyling shape; a starting point only — per-person glide paths override it |
 | `policy.state_pension.uprating` | `triple_lock` (proxied as max(CPI + 0.5%, floor); the margin stands in for the long-run earnings premium) | Alternative scenario: `cpi`. The proxy applies in every run mode — CPI is deterministic across Monte Carlo paths by design and no earnings series is modelled, so each path uprates identically; protected payments always uprate by CPI only (§5.1). Full triple lock committed to April 2029; the adjusted lock announced from April 2030 (§6) removes a ratchet above earnings that the proxy, having no earnings series, never models |
-| `policy.tax.future_years` | rUK + reserved figures (PA/taper both regimes, pension/ISA allowances) frozen to 2030/31 (legislated), then CPI-indexed; Scottish lower-band uppers CPI-indexed past the shipped year (set annually — uprating proxy), Higher/Advanced/Top uppers frozen to 2028/29 (announced), then CPI-indexed | rUK/reserved freeze is fact (§6); Scottish freeze horizons are announced policy, not legislation (§6); post-freeze indexation is assumption. Alternative: frozen indefinitely |
+| `policy.tax.future_years` | rUK + reserved figures (PA/taper both regimes, pension/ISA allowances) frozen to 2030/31 (legislated), then CPI-indexed; Scottish Basic and Intermediate entry thresholds CPI-indexed past the shipped year (set annually — uprating proxy), Higher/Advanced/Top entry thresholds frozen to 2028/29 (announced), then CPI-indexed | rUK/reserved freeze is fact (§6); Scottish freeze horizons are announced policy, not legislation (§6); post-freeze indexation is assumption. Alternative: frozen indefinitely |
 | `annuity.level.single.65` | 7.75%/yr per £ purchase | Which? market table, snapshot 2026-07-27, retrieved 2026-08-01 ([which.co.uk](https://www.which.co.uk/money/pensions-and-retirement/accessing-your-pensions/annuities/annuity-rates-aQGfH6W5n2rm)); best rate 7.946% — volatile market snapshot, refresh before relying on |
 | `annuity.escalating3.single.65` | 5.47%/yr | same snapshot |
 | `annuity.inflation_linked.single.65` | 5.5%/yr | Indicative only — secondary source ([IFA Magazine](https://ifamagazine.com/annuity-rates-hit-7-75-as-retirement-incomes-reach-18-year-high/)); weakest-sourced default here |

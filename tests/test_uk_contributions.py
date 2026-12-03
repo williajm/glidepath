@@ -284,7 +284,7 @@ def test_uncovered_period_is_rejected(
     rules: UkContributionRuleset, mechanic: ReliefMechanic | None
 ) -> None:
     """Periods outside shipped data fail loudly on every mechanic path."""
-    uncovered = Period(start=date(2027, 4, 6), end=date(2028, 4, 5))
+    uncovered = Period(start=date(2025, 4, 6), end=date(2026, 4, 5))
     contribution = request("100", "100", mechanic)
     with pytest.raises(UkContributionError, match="no shipped tax-year data"):
         rules.member_contribution(contribution, uncovered)

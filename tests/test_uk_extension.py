@@ -2,7 +2,7 @@
 
 The acceptance criterion: ``policy.tax.future_years`` drives
 extrapolation past the last shipped data file. Golden figures are
-hand-worked from the shipped 2026/27 file with 2% assumed CPI.
+hand-worked from the shipped 2027/28 file with 2% assumed CPI.
 """
 
 from dataclasses import replace
@@ -32,15 +32,15 @@ from glidepath.regions.uk import (
 CPI = Rate(Decimal("0.02"))
 
 SCOTLAND_VALUE = {
-    "lower_bands_frozen_until_tax_year": "2026/27",
+    "lower_bands_frozen_until_tax_year": "2027/28",
     "upper_bands_frozen_until_tax_year": "2028/29",
 }
 
 
 @pytest.fixture(scope="module", name="base")
 def base_fixture() -> TaxYearFile:
-    """The last shipped tax-year file (2026/27)."""
-    return load_tax_year(2026)
+    """The last shipped tax-year file (2027/28)."""
+    return load_tax_year(2027)
 
 
 @pytest.fixture(scope="module", name="default_policy")
@@ -57,13 +57,13 @@ def test_shipped_default_parses(default_policy: FutureYearsPolicy) -> None:
     """The shipped default is frozen to 2030/31, then CPI-indexed (§7).
 
     The devolved Scottish band groups carry their own freeze ends: the
-    lower bands hold only through the shipped 2026/27 year, the
+    lower bands hold only through the shipped 2027/28 year, the
     Higher/Advanced/Top group through the announced 2028/29 commitment.
     """
     assert default_policy.mode is FutureYearsMode.FROZEN_THEN_CPI_INDEXED
     assert default_policy.frozen_until_start_year == 2030
     assert default_policy.scotland is not None
-    assert default_policy.scotland.lower_frozen_until_start_year == 2026
+    assert default_policy.scotland.lower_frozen_until_start_year == 2027
     assert default_policy.scotland.upper_frozen_until_start_year == 2028
 
 
@@ -217,7 +217,7 @@ def test_synthesized_meta(base: TaxYearFile, default_policy: FutureYearsPolicy) 
     assert extended.meta.sources == base.meta.sources
 
 
-@pytest.mark.parametrize("target", [2026, 2025])
+@pytest.mark.parametrize("target", [2027, 2026])
 def test_target_must_be_after_the_base_year(
     base: TaxYearFile, default_policy: FutureYearsPolicy, target: int
 ) -> None:
@@ -247,14 +247,29 @@ def test_default_policy_is_frozen_through_2030_31(
     assert extended.pension == base.pension
 
 
+def test_scottish_higher_rate_threshold_stays_frozen_in_2028_29(
+    base: TaxYearFile, default_policy: FutureYearsPolicy
+) -> None:
+    """Only the thresholds for entering Basic and Intermediate rise in 2028/29."""
+    year = extend_tax_year(base, 2028, policy=default_policy, cpi=CPI)
+    assert [band.upper for band in year.income_tax_scotland.bands] == [
+        Money(Decimal(4188)),  # 4,106 x 1.02
+        Money(Decimal(17898)),  # 17,547 x 1.02
+        Money(Decimal(31092)),  # Higher starts above this ceiling
+        Money(Decimal(62430)),
+        Money(Decimal(125140)),
+        None,
+    ]
+
+
 def test_scottish_thresholds_move_inside_the_ruk_freeze(
     base: TaxYearFile, default_policy: FutureYearsPolicy
 ) -> None:
     """The rUK freeze never governs the devolved Scottish band uppers.
 
     2030/31: the reserved PA and taper hold (the legislated freeze),
-    but the lower Scottish uppers get four CPI steps past the shipped
-    2026/27 year and the Higher/Advanced/Top uppers two steps past the
+    but the Basic and Intermediate thresholds get three CPI steps past the
+    2027/28 year and the Higher/Advanced/Top thresholds two steps past the
     announced 2028/29 commitment.
     """
     extended = extend_tax_year(base, 2030, policy=default_policy, cpi=CPI)
@@ -262,9 +277,9 @@ def test_scottish_thresholds_move_inside_the_ruk_freeze(
     assert scotland.personal_allowance == Money(Decimal(12570))
     assert scotland.pa_taper_threshold == Money(Decimal(100000))
     assert [band.upper for band in scotland.bands] == [
-        Money(Decimal(4294)),  # 3,967 x 1.02^4 = 4,294.01
-        Money(Decimal(18354)),  # 16,956 x 1.02^4 = 18,353.72
-        Money(Decimal(33655)),  # 31,092 x 1.02^4 = 33,654.98
+        Money(Decimal(4357)),  # 4,106 x 1.02^3
+        Money(Decimal(18621)),  # 17,547 x 1.02^3
+        Money(Decimal(32348)),  # 31,092 x 1.02^2
         Money(Decimal(64952)),  # 62,430 x 1.02^2 = 64,952.17
         Money(Decimal(130196)),  # 125,140 x 1.02^2 = 130,195.66
         None,
@@ -288,9 +303,9 @@ def test_first_indexed_year_figures(
     assert scotland.personal_allowance == Money(Decimal(12821))  # reserved: 1 step
     assert scotland.pa_taper_threshold == Money(Decimal(102000))
     assert [band.upper for band in scotland.bands] == [
-        Money(Decimal(4380)),  # 3,967 x 1.02^5 = 4,379.89 (5 steps past 2026/27)
-        Money(Decimal(18721)),  # 16,956 x 1.02^5 = 18,720.79
-        Money(Decimal(34328)),  # 31,092 x 1.02^5 = 34,328.08
+        Money(Decimal(4444)),  # 4,106 x 1.02^4
+        Money(Decimal(18993)),  # 17,547 x 1.02^4
+        Money(Decimal(32995)),  # 31,092 x 1.02^3
         Money(Decimal(66251)),  # 62,430 x 1.02^3 = 66,251.22 (3 steps past 2028/29)
         Money(Decimal(132800)),  # 125,140 x 1.02^3 = 132,799.57
         None,
@@ -419,8 +434,8 @@ def test_lapsed_freeze_end_indexes_from_the_base_year(base: TaxYearFile) -> None
             "scotland": dict(SCOTLAND_VALUE),
         }
     )
-    extended = extend_tax_year(base, 2028, policy=policy, cpi=CPI)
-    # Two steps from 2026/27: 12,570 x 1.02^2 = 13,077.83 -> 13,078.
+    extended = extend_tax_year(base, 2029, policy=policy, cpi=CPI)
+    # Two steps from 2027/28: 12,570 x 1.02^2 = 13,077.83 -> 13,078.
     assert extended.income_tax_ruk.personal_allowance == Money(Decimal(13078))
 
 
@@ -474,7 +489,7 @@ def test_assessment_in_an_indexed_future_year(system: UkTaxSystem) -> None:
 def test_assessment_in_a_frozen_future_year(system: UkTaxSystem) -> None:
     """Inside the freeze a future year assesses exactly like the base year."""
     year_2030_31 = Period(start=date(2030, 4, 6), end=date(2031, 4, 5))
-    base_year = Period(start=date(2026, 4, 6), end=date(2027, 4, 5))
+    base_year = Period(start=date(2027, 4, 6), end=date(2028, 4, 5))
     income = ruk_income("60000")
     assert system.assess(year_2030_31, income) == system.assess(base_year, income)
 
@@ -482,8 +497,8 @@ def test_assessment_in_a_frozen_future_year(system: UkTaxSystem) -> None:
 def test_scottish_assessment_in_a_partially_frozen_year(system: UkTaxSystem) -> None:
     """2030/31 at 50,000: reserved PA frozen, Scottish uppers indexed.
 
-    Hand-worked from the group-indexed ladder (4,294 / 18,354 / 33,655
-    / 64,952 / 130,196): 815.86 + 2,812.00 + 3,213.21 + 1,585.50.
+    Hand-worked from the group-indexed ladder (4,357 / 18,621 / 32,348
+    / 64,952 / 130,196): 827.83 + 2,852.80 + 2,882.67 + 2,134.44.
     """
     year_2030_31 = Period(start=date(2030, 4, 6), end=date(2031, 4, 5))
     scottish = TaxInput(
@@ -491,7 +506,7 @@ def test_scottish_assessment_in_a_partially_frozen_year(system: UkTaxSystem) -> 
     )
     result = system.assess(year_2030_31, scottish)
     assert result.tax_free_allowance == Money(Decimal(12570))
-    assert result.tax_due == Money(Decimal("8426.57"))
+    assert result.tax_due == Money(Decimal("8697.74"))
 
 
 def test_extension_never_reaches_backwards(system: UkTaxSystem) -> None:

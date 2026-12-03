@@ -161,7 +161,7 @@
       "years_to_retirement": 2,
       "stage": "PRE_RETIREMENT",
       "employment_income": "48803.20",
-      "tax_due": "7373.03",
+      "tax_due": "7389.08",
       "spending_need": "0.00",
       "planned_outflows": "0.00",
       "net_withdrawn": "0.00",
@@ -231,15 +231,15 @@
           "annuity_purchase": "0.00",
           "taxable_interest": "1401.20",
           "taxable_dividends": "929.57",
-          "growth_tax": "126.40",
+          "growth_tax": "142.45",
           "banked_in": "0.00",
           "fee": "410.11",
           "growth": "4215.77",
-          "closing_uncrystallised": "106205.78",
+          "closing_uncrystallised": "106189.73",
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "473023.39"
+      "closing_balance_real": "473007.86"
     },
     {
       "tax_year": "2028/29",
@@ -251,7 +251,7 @@
       "years_to_retirement": 1,
       "stage": "PRE_RETIREMENT",
       "employment_income": "50028.16",
-      "tax_due": "8732.40",
+      "tax_due": "8753.23",
       "spending_need": "0.00",
       "planned_outflows": "0.00",
       "net_withdrawn": "0.00",
@@ -319,17 +319,17 @@
           "withdrawal_tax_free": "0.00",
           "withdrawal_taxable": "0.00",
           "annuity_purchase": "0.00",
-          "taxable_interest": "1522.28",
-          "taxable_dividends": "906.29",
-          "growth_tax": "148.12",
+          "taxable_interest": "1522.05",
+          "taxable_dividends": "906.15",
+          "growth_tax": "168.95",
           "banked_in": "28210.35",
-          "fee": "481.24",
-          "growth": "5401.86",
-          "closing_uncrystallised": "139188.62",
+          "fee": "481.18",
+          "growth": "5401.22",
+          "closing_uncrystallised": "139151.16",
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "520314.20"
+      "closing_balance_real": "520278.67"
     },
     {
       "tax_year": "2029/30",
@@ -409,17 +409,17 @@
           "withdrawal_tax_free": "58231.46",
           "withdrawal_taxable": "0.00",
           "annuity_purchase": "0.00",
-          "taxable_interest": "2087.83",
-          "taxable_dividends": "1113.51",
+          "taxable_interest": "2087.27",
+          "taxable_dividends": "1113.21",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "440.29",
-          "growth": "3170.75",
-          "closing_uncrystallised": "83687.62",
+          "fee": "440.14",
+          "growth": "3169.28",
+          "closing_uncrystallised": "83648.84",
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "471908.69"
+      "closing_balance_real": "471872.63"
     },
     {
       "tax_year": "2030/31",
@@ -431,7 +431,7 @@
       "years_to_retirement": -1,
       "stage": "GO_GO",
       "employment_income": "0.00",
-      "tax_due": "541.13",
+      "tax_due": "541.09",
       "spending_need": "38712.87",
       "planned_outflows": "0.00",
       "net_withdrawn": "24051.23",
@@ -499,17 +499,17 @@
           "withdrawal_tax_free": "24051.23",
           "withdrawal_taxable": "0.00",
           "annuity_purchase": "0.00",
-          "taxable_interest": "1255.31",
-          "taxable_dividends": "669.50",
-          "growth_tax": "18.22",
+          "taxable_interest": "1254.73",
+          "taxable_dividends": "669.19",
+          "growth_tax": "18.18",
           "banked_in": "0.00",
-          "fee": "286.65",
-          "growth": "2337.19",
-          "closing_uncrystallised": "61668.72",
+          "fee": "286.49",
+          "growth": "2335.67",
+          "closing_uncrystallised": "61628.61",
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "456189.68"
+      "closing_balance_real": "456153.11"
     },
     {
       "tax_year": "2031/32",
@@ -589,17 +589,17 @@
           "withdrawal_tax_free": "20816.58",
           "withdrawal_taxable": "0.00",
           "annuity_purchase": "0.00",
-          "taxable_interest": "925.03",
-          "taxable_dividends": "493.35",
+          "taxable_interest": "924.43",
+          "taxable_dividends": "493.03",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "205.04",
-          "growth": "1600.68",
-          "closing_uncrystallised": "42247.78",
+          "fee": "204.88",
+          "growth": "1599.11",
+          "closing_uncrystallised": "42206.26",
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "443697.67"
+      "closing_balance_real": "443660.56"
     },
     {
       "tax_year": "2032/33",
@@ -679,17 +679,17 @@
           "withdrawal_tax_free": "21181.19",
           "withdrawal_taxable": "0.00",
           "annuity_purchase": "0.00",
-          "taxable_interest": "633.72",
-          "taxable_dividends": "337.98",
+          "taxable_interest": "633.09",
+          "taxable_dividends": "337.65",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "126.63",
-          "growth": "824.62",
-          "closing_uncrystallised": "21764.58",
+          "fee": "126.46",
+          "growth": "822.99",
+          "closing_uncrystallised": "21721.60",
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "431066.27"
+      "closing_balance_real": "431028.61"
     },
     {
       "tax_year": "2033/34",
@@ -769,17 +769,17 @@
           "withdrawal_tax_free": "21552.04",
           "withdrawal_taxable": "0.00",
           "annuity_purchase": "0.00",
-          "taxable_interest": "326.47",
-          "taxable_dividends": "174.12",
+          "taxable_interest": "325.82",
+          "taxable_dividends": "173.77",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "43.95",
-          "growth": "6.64",
-          "closing_uncrystallised": "175.23",
+          "fee": "43.78",
+          "growth": "4.95",
+          "closing_uncrystallised": "130.73",
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "418293.38"
+      "closing_balance_real": "418255.15"
     },
     {
       "tax_year": "2034/35",
@@ -835,16 +835,16 @@
           "provider_relief": "0.00",
           "contribution_bonus": "0.00",
           "contribution_shortfall": "0.00",
-          "withdrawal_tax_free": "21753.59",
+          "withdrawal_tax_free": "21798.09",
           "withdrawal_taxable": "0.00",
           "annuity_purchase": "0.00",
           "taxable_interest": "0.00",
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "220.35",
-          "growth": "1732.34",
-          "closing_uncrystallised": "45722.56",
+          "fee": "220.26",
+          "growth": "1730.59",
+          "closing_uncrystallised": "45676.40",
           "closing_crystallised": "0.00"
         },
         {
@@ -856,11 +856,11 @@
           "provider_relief": "0.00",
           "contribution_bonus": "0.00",
           "contribution_shortfall": "0.00",
-          "withdrawal_tax_free": "175.23",
+          "withdrawal_tax_free": "130.73",
           "withdrawal_taxable": "0.00",
           "annuity_purchase": "0.00",
-          "taxable_interest": "2.63",
-          "taxable_dividends": "1.40",
+          "taxable_interest": "1.96",
+          "taxable_dividends": "1.05",
           "growth_tax": "0.00",
           "banked_in": "0.00",
           "fee": "0.00",
@@ -869,7 +869,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "405377.58"
+      "closing_balance_real": "405338.71"
     },
     {
       "tax_year": "2035/36",
@@ -932,9 +932,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "182.89",
-          "growth": "1793.35",
-          "closing_uncrystallised": "47333.02",
+          "fee": "182.71",
+          "growth": "1791.54",
+          "closing_uncrystallised": "47285.24",
           "closing_crystallised": "0.00"
         },
         {
@@ -959,7 +959,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "282175.82"
+      "closing_balance_real": "282136.37"
     },
     {
       "tax_year": "2036/37",
@@ -1022,9 +1022,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "189.33",
-          "growth": "1856.52",
-          "closing_uncrystallised": "49000.21",
+          "fee": "189.14",
+          "growth": "1854.64",
+          "closing_uncrystallised": "48950.74",
           "closing_crystallised": "0.00"
         },
         {
@@ -1049,7 +1049,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "275447.88"
+      "closing_balance_real": "275407.83"
     },
     {
       "tax_year": "2037/38",
@@ -1112,9 +1112,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "192.24",
-          "growth": "1848.00",
-          "closing_uncrystallised": "48775.25",
+          "fee": "192.04",
+          "growth": "1846.05",
+          "closing_uncrystallised": "48724.03",
           "closing_crystallised": "0.00"
         },
         {
@@ -1139,7 +1139,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "268527.32"
+      "closing_balance_real": "268486.67"
     },
     {
       "tax_year": "2038/39",
@@ -1202,9 +1202,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "167.45",
-          "growth": "1369.77",
-          "closing_uncrystallised": "36153.22",
+          "fee": "167.25",
+          "growth": "1367.76",
+          "closing_uncrystallised": "36100.20",
           "closing_crystallised": "0.00"
         },
         {
@@ -1229,7 +1229,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "261376.59"
+      "closing_balance_real": "261335.34"
     },
     {
       "tax_year": "2039/40",
@@ -1292,9 +1292,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "139.28",
-          "growth": "1313.21",
-          "closing_uncrystallised": "34660.42",
+          "fee": "139.07",
+          "growth": "1311.13",
+          "closing_uncrystallised": "34605.53",
           "closing_crystallised": "0.00"
         },
         {
@@ -1319,7 +1319,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "263167.14"
+      "closing_balance_real": "263125.27"
     },
     {
       "tax_year": "2040/41",
@@ -1382,9 +1382,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "132.94",
-          "growth": "1247.44",
-          "closing_uncrystallised": "32924.35",
+          "fee": "132.72",
+          "growth": "1245.28",
+          "closing_uncrystallised": "32867.53",
           "closing_crystallised": "0.00"
         },
         {
@@ -1409,7 +1409,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "264883.18"
+      "closing_balance_real": "264840.68"
     },
     {
       "tax_year": "2041/42",
@@ -1472,9 +1472,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "125.62",
-          "growth": "1172.03",
-          "closing_uncrystallised": "30934.04",
+          "fee": "125.40",
+          "growth": "1169.80",
+          "closing_uncrystallised": "30875.22",
           "closing_crystallised": "0.00"
         },
         {
@@ -1499,7 +1499,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "266526.60"
+      "closing_balance_real": "266483.47"
     },
     {
       "tax_year": "2042/43",
@@ -1562,9 +1562,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "117.29",
-          "growth": "1086.57",
-          "closing_uncrystallised": "28678.53",
+          "fee": "117.05",
+          "growth": "1084.26",
+          "closing_uncrystallised": "28617.64",
           "closing_crystallised": "0.00"
         },
         {
@@ -1589,7 +1589,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "268099.59"
+      "closing_balance_real": "268055.82"
     },
     {
       "tax_year": "2043/44",
@@ -1652,9 +1652,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "107.88",
-          "growth": "990.63",
-          "closing_uncrystallised": "26146.22",
+          "fee": "107.64",
+          "growth": "988.24",
+          "closing_uncrystallised": "26083.19",
           "closing_crystallised": "0.00"
         },
         {
@@ -1679,7 +1679,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "269604.12"
+      "closing_balance_real": "269559.70"
     },
     {
       "tax_year": "2044/45",
@@ -1742,9 +1742,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "97.37",
-          "growth": "883.74",
-          "closing_uncrystallised": "23325.12",
+          "fee": "97.12",
+          "growth": "881.27",
+          "closing_uncrystallised": "23259.87",
           "closing_crystallised": "0.00"
         },
         {
@@ -1769,7 +1769,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "271042.15"
+      "closing_balance_real": "270997.06"
     },
     {
       "tax_year": "2045/46",
@@ -1832,9 +1832,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "85.70",
-          "growth": "765.45",
-          "closing_uncrystallised": "20202.94",
+          "fee": "85.44",
+          "growth": "762.89",
+          "closing_uncrystallised": "20135.39",
           "closing_crystallised": "0.00"
         },
         {
@@ -1859,7 +1859,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "272415.69"
+      "closing_balance_real": "272369.93"
     },
     {
       "tax_year": "2046/47",
@@ -1922,9 +1922,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "72.81",
-          "growth": "635.26",
-          "closing_uncrystallised": "16766.77",
+          "fee": "72.54",
+          "growth": "632.61",
+          "closing_uncrystallised": "16696.84",
           "closing_crystallised": "0.00"
         },
         {
@@ -1949,7 +1949,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "273726.62"
+      "closing_balance_real": "273680.18"
     },
     {
       "tax_year": "2047/48",
@@ -2012,9 +2012,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "58.67",
-          "growth": "492.67",
-          "closing_uncrystallised": "13003.41",
+          "fee": "58.39",
+          "growth": "489.93",
+          "closing_uncrystallised": "12931.02",
           "closing_crystallised": "0.00"
         },
         {
@@ -2039,7 +2039,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "274976.89"
+      "closing_balance_real": "274929.76"
     },
     {
       "tax_year": "2048/49",
@@ -2102,9 +2102,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "43.22",
-          "growth": "337.17",
-          "closing_uncrystallised": "8899.17",
+          "fee": "42.93",
+          "growth": "334.33",
+          "closing_uncrystallised": "8824.23",
           "closing_crystallised": "0.00"
         },
         {
@@ -2129,7 +2129,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "276168.43"
+      "closing_balance_real": "276120.59"
     },
     {
       "tax_year": "2049/50",
@@ -2192,9 +2192,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "35.60",
-          "growth": "349.05",
-          "closing_uncrystallised": "9212.62",
+          "fee": "35.30",
+          "growth": "346.11",
+          "closing_uncrystallised": "9135.04",
           "closing_crystallised": "0.00"
         },
         {
@@ -2219,7 +2219,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "281879.44"
+      "closing_balance_real": "281830.89"
     },
     {
       "tax_year": "2050/51",
@@ -2282,9 +2282,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "36.85",
-          "growth": "361.34",
-          "closing_uncrystallised": "9537.11",
+          "fee": "36.54",
+          "growth": "358.30",
+          "closing_uncrystallised": "9456.80",
           "closing_crystallised": "0.00"
         },
         {
@@ -2309,7 +2309,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "287603.73"
+      "closing_balance_real": "287554.45"
     },
     {
       "tax_year": "2051/52",
@@ -2372,9 +2372,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "38.15",
-          "growth": "374.07",
-          "closing_uncrystallised": "9873.03",
+          "fee": "37.83",
+          "growth": "370.92",
+          "closing_uncrystallised": "9789.89",
           "closing_crystallised": "0.00"
         },
         {
@@ -2399,7 +2399,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "293344.24"
+      "closing_balance_real": "293294.23"
     },
     {
       "tax_year": "2052/53",
@@ -2462,9 +2462,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "39.49",
-          "growth": "387.24",
-          "closing_uncrystallised": "10220.78",
+          "fee": "39.16",
+          "growth": "383.98",
+          "closing_uncrystallised": "10134.71",
           "closing_crystallised": "0.00"
         },
         {
@@ -2489,7 +2489,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "299103.79"
+      "closing_balance_real": "299053.03"
     },
     {
       "tax_year": "2053/54",
@@ -2552,9 +2552,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "40.88",
-          "growth": "400.88",
-          "closing_uncrystallised": "10580.78",
+          "fee": "40.54",
+          "growth": "397.51",
+          "closing_uncrystallised": "10491.68",
           "closing_crystallised": "0.00"
         },
         {
@@ -2579,7 +2579,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "304885.26"
+      "closing_balance_real": "304833.75"
     },
     {
       "tax_year": "2054/55",
@@ -2642,9 +2642,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "42.32",
-          "growth": "415.00",
-          "closing_uncrystallised": "10953.46",
+          "fee": "41.97",
+          "growth": "411.51",
+          "closing_uncrystallised": "10861.22",
           "closing_crystallised": "0.00"
         },
         {
@@ -2669,7 +2669,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "310691.46"
+      "closing_balance_real": "310639.17"
     },
     {
       "tax_year": "2055/56",
@@ -2732,9 +2732,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "43.81",
-          "growth": "429.62",
-          "closing_uncrystallised": "11339.27",
+          "fee": "43.44",
+          "growth": "426.00",
+          "closing_uncrystallised": "11243.78",
           "closing_crystallised": "0.00"
         },
         {
@@ -2759,7 +2759,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "316525.20"
+      "closing_balance_real": "316472.13"
     },
     {
       "tax_year": "2056/57",
@@ -2822,9 +2822,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "45.36",
-          "growth": "444.75",
-          "closing_uncrystallised": "11738.67",
+          "fee": "44.98",
+          "growth": "441.01",
+          "closing_uncrystallised": "11639.81",
           "closing_crystallised": "0.00"
         },
         {
@@ -2849,7 +2849,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "322389.48"
+      "closing_balance_real": "322335.62"
     },
     {
       "tax_year": "2057/58",
@@ -2912,9 +2912,9 @@
           "taxable_dividends": "0.00",
           "growth_tax": "0.00",
           "banked_in": "0.00",
-          "fee": "46.95",
-          "growth": "460.42",
-          "closing_uncrystallised": "12152.14",
+          "fee": "46.56",
+          "growth": "456.54",
+          "closing_uncrystallised": "12049.79",
           "closing_crystallised": "0.00"
         },
         {
@@ -2939,7 +2939,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "328287.11"
+      "closing_balance_real": "328232.45"
     },
     {
       "tax_year": "2058/59",
@@ -3004,7 +3004,7 @@
           "banked_in": "0.00",
           "fee": "0.00",
           "growth": "0.00",
-          "closing_uncrystallised": "12152.14",
+          "closing_uncrystallised": "12049.79",
           "closing_crystallised": "0.00"
         },
         {
@@ -3029,7 +3029,7 @@
           "closing_crystallised": "0.00"
         }
       ],
-      "closing_balance_real": "328287.11"
+      "closing_balance_real": "328232.45"
     }
   ]
 }

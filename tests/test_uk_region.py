@@ -102,9 +102,10 @@ class TestUkRegionBundle:
         version = uk_region().data_version
         assert version.startswith("uk schema=6")
         assert "tax_year 2026/27 verified" in version
+        assert "tax_year 2027/28 verified" in version
         assert "age_rules verified" in version
         assert "assumptions verified" in version
-        assert version.count("sha256=") == 3
+        assert version.count("sha256=") == 4
         # The returns-history file must stay out: this string doubles as
         # the saved-plan assumptions fingerprint, and the series prices
         # no assumption (a backtest result carries its series itself).
@@ -122,7 +123,7 @@ class TestUkRegionBundle:
         version = uk_region(extension).data_version
         assert (
             "future_years frozen_then_cpi_indexed until=2030"
-            " scot_lower_until=2026 scot_upper_until=2028 cpi=0.02"
+            " scot_lower_until=2027 scot_upper_until=2028 cpi=0.02"
         ) in version
 
 

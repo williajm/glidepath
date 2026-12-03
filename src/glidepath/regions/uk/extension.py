@@ -141,9 +141,9 @@ class ScottishBandsPolicy:
     """
 
     lower_frozen_until_start_year: int
-    """Start year of the last tax year the lower-band uppers hold."""
+    """Last tax year the basic and intermediate entry thresholds hold."""
     upper_frozen_until_start_year: int
-    """Start year of the last tax year the higher+ band uppers hold."""
+    """Last tax year the thresholds for entering the higher bands hold."""
 
     @classmethod
     def from_assumption_value(cls, value: object) -> ScottishBandsPolicy:
@@ -285,10 +285,11 @@ def _indexed_schedule(
 
 
 def _scottish_split_index(bands: tuple[TaxBand, ...]) -> int:
-    """The index of the higher band — where the upper group starts."""
+    """Index of the first band whose ceiling sets a frozen upper-group threshold."""
     for index, band in enumerate(bands):
         if band.name == HIGHER_BAND_NAME:
-            return index
+            # The previous band's ceiling sets the entry point for higher rate.
+            return index - 1
     _fail(
         "income_tax.scotland",
         f"no band named {HIGHER_BAND_NAME!r} to anchor the upper-threshold group",
@@ -305,9 +306,8 @@ def _indexed_scottish_schedule(
     """Index the Scottish schedule per its devolved band groups (§5.3).
 
     The personal allowance and its taper are reserved to Westminster,
-    so they scale by the UK-wide policy factor; band uppers below the
-    higher band take the lower-group factor, the higher band and above
-    the upper-group factor.
+    so they scale by the UK-wide policy factor. Each taxable band ceiling
+    takes the factor for the threshold of the band immediately above it.
     """
     split = _scottish_split_index(schedule.bands)
     return IncomeTaxSchedule(

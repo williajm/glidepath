@@ -4,6 +4,8 @@ from collections.abc import Mapping
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
 from glidepath.core import AssumptionKey, Money, Rate
 from glidepath.regions.uk import (
     SpaAgeBand,
@@ -15,25 +17,30 @@ from glidepath.regions.uk import (
 )
 
 
-def test_available_tax_years_lists_2026() -> None:
-    """2026/27 is the only shipped tax year so far."""
-    assert available_tax_years() == (2026,)
+def test_available_tax_years() -> None:
+    """Both verified tax years are discoverable."""
+    assert available_tax_years() == (2026, 2027)
 
 
-def test_tax_year_2026_27_meta() -> None:
+@pytest.mark.parametrize(
+    ("start_year", "label", "verified"),
+    [(2026, "2026/27", date(2026, 11, 27)), (2027, "2027/28", date(2026, 12, 3))],
+)
+def test_tax_year_meta(start_year: int, label: str, verified: date) -> None:
     """The meta block carries the verified dates and https sources."""
-    meta = load_tax_year(2026).meta
-    assert meta.tax_year == "2026/27"
-    assert meta.start_date == date(2026, 4, 6)
-    assert meta.end_date == date(2027, 4, 5)
-    assert meta.verified_on == date(2026, 11, 27)
+    meta = load_tax_year(start_year).meta
+    assert meta.tax_year == label
+    assert meta.start_date == date(start_year, 4, 6)
+    assert meta.end_date == date(start_year + 1, 4, 5)
+    assert meta.verified_on == verified
     assert meta.sources
     assert all(source.startswith("https://") for source in meta.sources)
 
 
-def test_ruk_income_tax_figures() -> None:
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_ruk_income_tax_figures(year: int) -> None:
     """RUK schedule matches §6: PA 12,570; 20/40/45 at 37,700/125,140."""
-    ruk = load_tax_year(2026).income_tax_ruk
+    ruk = load_tax_year(year).income_tax_ruk
     assert ruk.personal_allowance == Money(Decimal(12570))
     assert ruk.pa_taper_threshold == Money(Decimal(100000))
     assert ruk.pa_taper_rate == Rate(Decimal("0.5"))
@@ -48,9 +55,15 @@ def test_ruk_income_tax_figures() -> None:
     assert ruk.bands[2].upper is None
 
 
-def test_scotland_income_tax_figures() -> None:
+@pytest.mark.parametrize(
+    ("year", "starter_upper", "basic_upper"),
+    [(2026, 3967, 16956), (2027, 4106, 17547)],
+)
+def test_scotland_income_tax_figures(
+    year: int, starter_upper: int, basic_upper: int
+) -> None:
     """Scottish schedule matches §6: six bands, 19% to 48%."""
-    scotland = load_tax_year(2026).income_tax_scotland
+    scotland = load_tax_year(year).income_tax_scotland
     assert scotland.personal_allowance == Money(Decimal(12570))
     assert [band.name for band in scotland.bands] == [
         "starter",
@@ -70,8 +83,8 @@ def test_scotland_income_tax_figures() -> None:
     ]
     uppers = [band.upper for band in scotland.bands]
     assert uppers[:5] == [
-        Money(Decimal(3967)),
-        Money(Decimal(16956)),
+        Money(Decimal(starter_upper)),
+        Money(Decimal(basic_upper)),
         Money(Decimal(31092)),
         Money(Decimal(62430)),
         Money(Decimal(125140)),
@@ -79,9 +92,10 @@ def test_scotland_income_tax_figures() -> None:
     assert uppers[5] is None
 
 
-def test_pension_allowances() -> None:
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_pension_allowances(year: int) -> None:
     """Pension figures match §6 (AA, taper, MPAA, relief, LSA, LSDBA)."""
-    pension = load_tax_year(2026).pension
+    pension = load_tax_year(year).pension
     assert pension.annual_allowance == Money(Decimal(60000))
     assert pension.aa_taper_threshold_income == Money(Decimal(200000))
     assert pension.aa_taper_adjusted_income == Money(Decimal(260000))
@@ -98,27 +112,30 @@ def test_pension_allowances() -> None:
     assert pension.db_valuation_factor == 16
 
 
-def test_isa_allowances() -> None:
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_isa_allowances(year: int) -> None:
     """ISA figures match §6 (20,000 overall; LISA 4,000 at 25%)."""
-    isa = load_tax_year(2026).isa
+    isa = load_tax_year(year).isa
     assert isa.annual_allowance == Money(Decimal(20000))
     assert isa.lisa_allowance == Money(Decimal(4000))
     assert isa.lisa_bonus_rate == Rate(Decimal("0.25"))
     assert isa.lisa_withdrawal_charge == Rate(Decimal("0.25"))
 
 
-def test_savings_nil_rates() -> None:
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_savings_nil_rates(year: int) -> None:
     """Savings figures match §6 (starting rate £5,000; PSA 1,000/500/0)."""
-    savings = load_tax_year(2026).savings
+    savings = load_tax_year(year).savings
     assert savings.starting_rate_limit == Money(Decimal(5000))
     assert savings.psa_basic == Money(Decimal(1000))
     assert savings.psa_higher == Money(Decimal(500))
     assert savings.psa_additional == Money(Decimal(0))
 
 
-def test_dividend_allowance_and_rates() -> None:
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_dividend_allowance_and_rates(year: int) -> None:
     """Dividend figures match §6 (£500; 10.75/35.75/39.35 in force)."""
-    dividend = load_tax_year(2026).dividend
+    dividend = load_tax_year(year).dividend
     assert dividend.allowance == Money(Decimal(500))
     assert [entry.name for entry in dividend.rates] == [
         "ordinary",
@@ -132,18 +149,19 @@ def test_dividend_allowance_and_rates() -> None:
     ]
 
 
-def test_marriage_allowance_figures() -> None:
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_marriage_allowance_figures(year: int) -> None:
     """Marriage allowance matches §6: £1,260; basic rUK, intermediate Scot."""
-    rules = load_tax_year(2026).marriage_allowance
+    rules = load_tax_year(year).marriage_allowance
     assert rules.transferable_amount == Money(Decimal(1260))
     assert rules.recipient_top_band_ruk == "basic"
     assert rules.recipient_top_band_scotland == "intermediate"
 
 
-def test_full_new_state_pension_rate() -> None:
-    """The full new State Pension matches §6: £241.30 a week in 2026/27."""
-    rates = load_tax_year(2026).state_pension
-    assert rates.full_weekly_rate == Money(Decimal("241.30"))
+@pytest.mark.parametrize(("year", "weekly"), [(2026, "241.30"), (2027, "250.70")])
+def test_full_new_state_pension_rate(year: int, weekly: str) -> None:
+    """The full weekly State Pension matches DWP's rate for each tax year."""
+    assert load_tax_year(year).state_pension.full_weekly_rate == Money(Decimal(weekly))
 
 
 def test_nmpa_schedule() -> None:
@@ -219,7 +237,7 @@ def test_lisa_ages_and_deferral() -> None:
 def test_default_assumptions_cover_every_key() -> None:
     """The defaults file defines every AssumptionKey exactly once."""
     file = load_default_assumptions()
-    assert file.meta.verified_on == date(2026, 10, 28)
+    assert file.meta.verified_on == date(2026, 12, 3)
     assert {entry.key for entry in file.defaults} == set(AssumptionKey)
 
 
@@ -260,7 +278,7 @@ def test_default_assumption_spot_values() -> None:
     assert future_years["frozen_until_tax_year"] == "2030/31"
     scotland = future_years["scotland"]
     assert isinstance(scotland, Mapping)
-    assert scotland["lower_bands_frozen_until_tax_year"] == "2026/27"
+    assert scotland["lower_bands_frozen_until_tax_year"] == "2027/28"
     assert scotland["upper_bands_frozen_until_tax_year"] == "2028/29"
 
 
