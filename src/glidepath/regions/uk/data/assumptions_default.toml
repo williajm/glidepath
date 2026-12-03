@@ -7,11 +7,12 @@
 schema_version = 6
 
 [meta]
-verified_on = 2026-10-28
+verified_on = 2026-12-03
 sources = [
   "https://obr.uk/efo/economic-and-fiscal-outlook-march-2026/",
   "https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html",
   "https://www.gov.scot/publications/scottish-budget-2026-2027/pages/4/",
+  "https://www.gov.scot/publications/scottish-income-tax-2027-to-2028-technical-factsheet/",
   "https://www.handbook.fca.org.uk/handbook/COBS/13/Annex2.html",
   "https://www.ons.gov.uk/peoplepopulationandcommunity/healthandsocialcare/healthandlifeexpectancies/articles/lifeexpectancycalculator/2019-06-07",
   "https://www.which.co.uk/money/pensions-and-retirement/accessing-your-pensions/annuities/annuity-rates-aQGfH6W5n2rm",
@@ -117,8 +118,8 @@ basis = "Triple lock = max(earnings, CPI, floor 2.5%), proxied as max(CPI + 0.5%
 
 [[assumption]]
 key = "policy.tax.future_years"
-value = { mode = "frozen_then_cpi_indexed", frozen_until_tax_year = "2030/31", scotland = { lower_bands_frozen_until_tax_year = "2026/27", upper_bands_frozen_until_tax_year = "2028/29" } }
-basis = "rUK thresholds + PA/taper (reserved, both regimes) frozen to 2030/31 is legislated fact (planning §6); Scottish band uppers are set annually - lower bands uprate in practice (CPI proxy past the shipped year), Higher/Advanced/Top committed frozen to 2028/29 per Scottish Budget 2026-27 (announced policy, not legislation); post-freeze CPI indexation is assumption. Alternative: frozen indefinitely"
+value = { mode = "frozen_then_cpi_indexed", frozen_until_tax_year = "2030/31", scotland = { lower_bands_frozen_until_tax_year = "2027/28", upper_bands_frozen_until_tax_year = "2028/29" } }
+basis = "rUK thresholds + PA/taper (reserved, both regimes) frozen to 2030/31 is legislated fact (planning §6); Scotland sets thresholds annually. CPI is the proxy for the Basic and Intermediate entry thresholds after 2027/28. The December 2026 Budget confirms the commitment to freeze the Higher, Advanced and Top entry thresholds through 2028/29; post-freeze CPI indexation is assumption. Alternative: frozen indefinitely"
 
 [[assumption]]
 key = "annuity.level.single.65"

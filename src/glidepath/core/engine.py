@@ -647,8 +647,10 @@ class _StatePensionStream:
     """The person's state pension income stream (roadmap 4.3).
 
     The entitlement's slices uprate separately (planning §5.1, §6):
-    the main amount by the ``policy.state_pension.uprating`` rule, the
-    protected payment by CPI only. State pension rates step by a full
+    the main amount takes a published rate when the full pension is
+    assumed and one is available for the new period. Otherwise the
+    ``policy.state_pension.uprating`` rule applies. The protected
+    payment grows by CPI only. State pension rates step by a full
     year's uprating at each period boundary (upratings take effect
     whole each April, which is exactly a UK period boundary), so —
     unlike the continuous price/earnings levels — the advance is never
@@ -664,13 +666,19 @@ class _StatePensionStream:
 
     entitlement: StatePensionEntitlement
     uprating: StatePensionUprating
+    published_annual_amounts: dict[date, Money] = field(default_factory=dict)
     policy_factor: Decimal = _ONE
     cpi_factor: Decimal = _ONE
     increment: Money | None = None
 
-    def advance(self, cpi: Decimal) -> None:
-        """Step one period boundary's uprating, whole (class docstring)."""
-        self.policy_factor *= _ONE + self.uprating.annual_rate(cpi)
+    def advance(self, period_start: date, cpi: Decimal) -> None:
+        """Apply the published main amount for this period or uprate the last one."""
+        published = self.published_annual_amounts.get(period_start)
+        if published is None:
+            self.policy_factor *= _ONE + self.uprating.annual_rate(cpi)
+        else:
+            self.entitlement = replace(self.entitlement, annual_amount=published)
+            self.policy_factor = _ONE
         cpi_step = _ONE + max(cpi, Decimal(0))
         self.cpi_factor *= cpi_step
         if self.increment is not None:
@@ -898,7 +906,9 @@ class _Projection:
                 inflation *= _ONE + previous_cpi * previous_fraction
                 factors.advance(previous_cpi, previous_fraction)
                 for person in self._persons:
-                    person.advance_streams(previous_cpi, previous_fraction)
+                    person.advance_streams(
+                        period.start, previous_cpi, previous_fraction
+                    )
             snapshots.append(
                 self._project_period(period, returns, inflation, factors, fraction)
             )
@@ -1784,14 +1794,16 @@ class _PersonProjection:
         self._balances[wrapper.id] = (uncrystallised, crystallised)
         self._inherited[wrapper.id] = pension_tax_free
 
-    def advance_streams(self, cpi: Decimal, fraction: Decimal) -> None:
+    def advance_streams(
+        self, period_start: date, cpi: Decimal, fraction: Decimal
+    ) -> None:
         """Compound one completed period's growth into each stream (§5.2)."""
         for stream in self._db_streams:
             stream.advance(cpi, fraction)
         for annuity in self._annuity_streams:
             annuity.advance(cpi, fraction)
         if self._sp_stream is not None:
-            self._sp_stream.advance(cpi)
+            self._sp_stream.advance(period_start, cpi)
 
     def _opening_balances(self) -> dict[str, tuple[Money, Money]]:
         """Seed each wrapper's opening sub-balances at ``today`` (§4.8).
@@ -2021,12 +2033,13 @@ class _PersonProjection:
             start_date=base.start_date,
             deferral_uplift=base.deferral_uplift,
         )
-        if entitlement.annual_amount <= _ZERO and (
-            entitlement.cpi_uprated_annual_amount <= _ZERO
-        ):
-            return
         self._sp_stream = _StatePensionStream(
-            entitlement=entitlement, uprating=uprating
+            entitlement=entitlement,
+            uprating=uprating,
+            published_annual_amounts={
+                start: (amount * fraction).quantized()
+                for start, amount in answer.future_annual_amounts
+            },
         )
 
     def _db_stream(self, pension: DBPension, cpi: Decimal) -> _DbStream:

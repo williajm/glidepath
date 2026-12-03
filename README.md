@@ -43,7 +43,7 @@ What it models today (UK, single or couple):
   commutation; **state pension** from your official DWP forecast,
   including deferral — or, until you enter one, the full new State
   Pension from State Pension age, labelled as an assumption.
-- **Tax** — rUK and Scottish income tax from verified 2026/27 data
+- **Tax** — rUK and Scottish income tax from verified 2026/27 and 2027/28 tax-year
   files; pension allowances (AA/taper/MPAA, lump-sum allowance).
 - **Couples** — an optional partner, modelled end to end: one pooled
   household decumulation drawing tax-efficiently across both partners'

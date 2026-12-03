@@ -122,6 +122,11 @@ class UkStatePensionScheme:
                 deferral_uplift=self._deferral_uplift(spa_date, start_date),
             ),
             rate=rate,
+            future_annual_amounts=tuple(
+                (future.rates_from, future.weekly * _WEEKS_PER_YEAR)
+                for future in self.full_rates
+                if future.rates_from > on
+            ),
         )
 
     def entitlement(

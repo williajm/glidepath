@@ -1,0 +1,105 @@
+# UK tax year 2027/28 policy figures (docs/planning.md §5.3, §6).
+# Scottish rates and taxable band limits are from the 3 December draft
+# Rate Resolution. Scotland sets separate rates for property income.
+# The full new State Pension is the proposed DWP rate published on 11 November.
+
+schema_version = 6
+
+[meta]
+tax_year    = "2027/28"
+start_date  = 2027-04-06
+end_date    = 2028-04-05
+verified_on = 2026-12-03
+sources = [
+  "https://www.gov.scot/publications/scottish-rate-resolution-2027-2028-draft-motion-explanatory-note/",
+  "https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances",
+  "https://www.gov.uk/apply-tax-free-interest-on-savings/how-much-is-tax-free",
+  "https://www.gov.uk/marriage-allowance",
+  "https://www.gov.uk/guidance/pension-schemes-work-out-your-tapered-annual-allowance",
+  "https://www.gov.uk/guidance/check-if-you-have-unused-annual-allowances-on-your-pension-savings",
+  "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm056410",
+  "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm044100",
+  "https://www.gov.uk/tax-on-your-private-pension/pension-tax-relief",
+  "https://www.gov.uk/tax-on-your-private-pension/lump-sum-allowance",
+  "https://www.gov.uk/hmrc-internal-manuals/pensions-tax-manual/ptm053301",
+  "https://www.gov.uk/lifetime-isa",
+  "https://www.gov.uk/lifetime-isa/withdrawing-money-from-your-lifetime-isa",
+  "https://www.gov.uk/government/publications/benefit-and-pension-rates-2027-to-2028/proposed-benefit-and-pension-rates-2027-to-2028",
+]
+
+[income_tax.ruk]
+personal_allowance = "12570"
+pa_taper_threshold = "100000"  # adjusted net income; PA -£1 per £2 above
+pa_taper_rate      = "0.5"
+# Upper limits are cumulative amounts of taxable income after allowances.
+bands = [
+  { name = "basic", rate = "0.20", upper = "37700" },
+  { name = "higher", rate = "0.40", upper = "125140" },
+  { name = "additional", rate = "0.45" },  # no upper = unbounded
+]
+
+[income_tax.scotland]  # employment, pensions and other non-property NSND income
+personal_allowance = "12570"
+pa_taper_threshold = "100000"
+pa_taper_rate      = "0.5"
+bands = [
+  { name = "starter", rate = "0.19", upper = "4106" },
+  { name = "basic", rate = "0.20", upper = "17547" },
+  { name = "intermediate", rate = "0.21", upper = "31092" },
+  { name = "higher", rate = "0.42", upper = "62430" },
+  { name = "advanced", rate = "0.45", upper = "125140" },
+  { name = "top", rate = "0.48" },
+]
+
+[pension]
+annual_allowance           = "60000"
+aa_taper_threshold_income  = "200000"
+aa_taper_adjusted_income   = "260000"
+aa_taper_rate              = "0.5"
+aa_taper_floor             = "10000"
+mpaa                       = "10000"
+aa_carry_forward_years     = 3  # unused AA carries from the previous 3 tax years
+scheme_pays_min_charge     = "2000"  # mandatory scheme pays above this charge (FA 2004 s237B)
+member_relief_basic_amount = "3600"  # low/no-earner relief floor, RAS only
+member_relief_max_age      = 75  # no relief on contributions from age 75 (FA 2004 s188)
+relief_at_source_rate      = "0.20"
+tax_free_lump_sum_fraction = "0.25"
+lump_sum_allowance         = "268275"
+lump_sum_death_benefit_allowance = "1073100"
+db_valuation_factor        = 16  # FA 2004 s234 relevant valuation factor (PIA = 16 x pension)
+
+[isa]
+annual_allowance = "20000"
+lisa_allowance   = "4000"  # counts within the overall ISA allowance
+lisa_bonus_rate  = "0.25"
+lisa_withdrawal_charge = "0.25"  # unauthorised withdrawals
+
+# UK-wide savings rates, in rUK band order. Nil rates consume band width.
+[savings]
+starting_rate_limit = "5000"  # reduced £1 per £1 of non-savings income above the PA
+psa_basic      = "1000"
+psa_higher     = "500"
+psa_additional = "0"
+rates = [
+  { name = "basic", rate = "0.24" },
+  { name = "higher", rate = "0.44" },
+  { name = "additional", rate = "0.49" },
+]
+
+# Rates align positionally with the rUK bands (dividends are UK-wide).
+[dividend]
+allowance = "500"  # a nil rate, not a deduction
+rates = [
+  { name = "ordinary", rate = "0.1075" },
+  { name = "upper", rate = "0.3575" },
+  { name = "additional", rate = "0.3935" },
+]
+
+# Highest eligible recipient band for the Marriage Allowance tax reduction.
+[marriage_allowance]
+transferable_amount         = "1260"  # 10% of the PA, rounded up to the nearest £10
+recipient_top_band_ruk      = "basic"
+recipient_top_band_scotland = "intermediate"
+
+[state_pension]
+full_weekly_rate = "250.70"

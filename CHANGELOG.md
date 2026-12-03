@@ -7,6 +7,28 @@ recent release first. The format follows
 process in `docs/planning.md` §4.10). Each release's section is curated
 in the release PR and becomes the GitHub Release notes verbatim.
 
+## [1.3.0] - 2026-12-03
+
+### Changed
+
+- From 6 April 2027, projections use the Scottish draft Budget bands for
+  earnings and pensions. After allowances, the starter band ends at
+  £4,106 and the basic band ends at £17,547.
+- Across the UK, savings interest above the applicable allowances is
+  taxed at 24%, 44% or 49% in 2027/28, up from 20%, 40% and 45%.
+
+### Fixed
+
+- Plans that assume the full new State Pension now pick up DWP’s proposed
+  £250.70 weekly rate when they reach 2027/28, even if the plan starts
+  earlier. Under the default assumptions, this adds £175.11 for someone
+  receiving the full pension throughout that year. Assumed annual
+  increases resume after the last published rate.
+- Scottish projections now keep the thresholds for entering the higher,
+  advanced and top rates frozen through 2028/29 under the default
+  assumptions. Previously, the higher rate started at a progressively
+  higher income, understating tax for some earners.
+
 ## [1.2.0] - 2026-11-28
 
 The facts form gets a Simple view. New users start with only who they

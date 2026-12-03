@@ -14,7 +14,7 @@ import pytest
 from factories import money_fact
 from glidepath.core import Decision, Money, StatePensionRate, StatePensionRecord
 from glidepath.regions.uk import UkAgeRules, UkStatePensionError, UkStatePensionScheme
-from glidepath.regions.uk.loader import load_tax_year
+from glidepath.regions.uk.loader import available_tax_years, load_tax_year
 
 RECORDED = datetime(2026, 8, 1, 12, 0, tzinfo=UTC)
 
@@ -85,11 +85,11 @@ class TestFullRateEntitlement:
 
     def test_shipped_rate_is_the_tax_year_files(self) -> None:
         """The scheme reads each shipped file's published rate."""
-        shipped = load_tax_year(2026)
-        [rate] = scheme().full_rates
-        assert rate.weekly == shipped.state_pension.full_weekly_rate
-        assert rate.rates_from == shipped.meta.start_date
-        assert rate.label == shipped.meta.tax_year
+        for year, rate in zip(available_tax_years(), scheme().full_rates, strict=True):
+            shipped = load_tax_year(year)
+            assert rate.weekly == shipped.state_pension.full_weekly_rate
+            assert rate.rates_from == shipped.meta.start_date
+            assert rate.label == shipped.meta.tax_year
 
     def test_amount_is_the_full_rate_from_spa(self) -> None:
         """The full rate, annualised at 52 weeks, from the SPA date."""

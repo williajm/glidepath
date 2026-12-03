@@ -9,7 +9,6 @@ higher 40% to £125,140, additional 45% above; Scottish starter 19% to
 above.
 """
 
-from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -30,7 +29,6 @@ from glidepath.regions.uk import (
     MARRIAGE_ALLOWANCE_BAND,
     RUK_RESIDENCY,
     SCOTLAND_RESIDENCY,
-    SavingsRate,
     UkTaxError,
     UkTaxSystem,
     load_tax_year,
@@ -239,33 +237,30 @@ def test_additional_rate_has_no_psa(system: UkTaxSystem) -> None:
     assert result.tax_due == Money(Decimal("45153.00"))
 
 
-def test_separate_savings_rates_price_the_savings_layer() -> None:
-    """A file with 22/42/47 savings rates taxes interest above pay rates.
-
-    The 2027/28-shaped schedule (Budget 2025 OOTLAR, #189): £30,000
-    pay + £3,000 interest — pay stays at the main 20% (3,486.00), the
-    PSA still covers 1,000, and the remaining 2,000 pays the separate
-    22% savings basic rate: 440.00 instead of 400.00.
-    """
-    year = load_tax_year(2026)
-    savings_rules = replace(
-        year.savings,
-        rates=(
-            SavingsRate(name="basic", rate=Rate(Decimal("0.22"))),
-            SavingsRate(name="higher", rate=Rate(Decimal("0.42"))),
-            SavingsRate(name="additional", rate=Rate(Decimal("0.47"))),
-        ),
-    )
-    system = UkTaxSystem(tax_years=(replace(year, savings=savings_rules),))
-    result = system.assess(
-        TAX_YEAR_2026_27, categorised_income(RUK_RESIDENCY, "30000", "3000", "0")
-    )
-    assert [(line.band, line.tax) for line in result.lines] == [
-        ("basic", Money(Decimal("3486.00"))),
-        ("savings_nil_rate", Money(Decimal(0))),
-        ("savings_basic", Money(Decimal("440.00"))),
-    ]
-    assert result.tax_due == Money(Decimal("3926.00"))
+@pytest.mark.parametrize(
+    ("pay", "interest", "band", "tax_on_interest"),
+    [
+        ("30000", "3000", "basic", "480.00"),  # (£3,000 - £1,000 PSA) x 24%
+        ("60000", "1000", "higher", "220.00"),  # (£1,000 - £500 PSA) x 44%
+        ("130000", "1000", "additional", "490.00"),  # £1,000 x 49%
+    ],
+)
+def test_2027_28_savings_rates(
+    system: UkTaxSystem, pay: str, interest: str, band: str, tax_on_interest: str
+) -> None:
+    """Budget 2026 savings rates apply UK-wide from 6 April 2027."""
+    period = Period(start=date(2027, 4, 6), end=date(2028, 4, 5))
+    for residency in (RUK_RESIDENCY, SCOTLAND_RESIDENCY):
+        income = categorised_income(residency, pay, interest, "0")
+        result = system.assess(period, income)
+        assert result.lines[-1].band == f"savings_{band}"
+        assert result.lines[-1].tax == Money(Decimal(tax_on_interest))
+        without_interest = system.assess(
+            period, categorised_income(residency, pay, "0", "0")
+        )
+        assert result.tax_due - without_interest.tax_due == Money(
+            Decimal(tax_on_interest)
+        )
 
 
 @pytest.mark.parametrize(
@@ -467,7 +462,7 @@ def test_period_spanning_tax_years_is_rejected(system: UkTaxSystem) -> None:
     ("start", "end"),
     [
         (date(2025, 4, 6), date(2026, 4, 5)),  # before the first shipped year
-        (date(2027, 4, 6), date(2028, 4, 5)),  # after the last shipped year
+        (date(2028, 4, 6), date(2029, 4, 5)),  # after the last shipped year
     ],
 )
 def test_uncovered_period_is_rejected(
