@@ -7,6 +7,17 @@ recent release first. The format follows
 process in `docs/planning.md` §4.10). Each release's section is curated
 in the release PR and becomes the GitHub Release notes verbatim.
 
+## [Unreleased]
+
+### Security
+
+- Development tooling refreshed under the 7-day cooldown (cutoff
+  2026-12-02) for 30 filelock advisories (e.g. GHSA-jcf5-mpj4-xfg8,
+  GHSA-386w-3w6q-9c53): filelock 4.2.9 → 4.3.2, plus routine updates
+  including virtualenv, ruff, coverage, hypothesis and certifi. The
+  Windows build tool Nuitka moves 4.3.4 → 4.4.1; its licence texts are
+  unchanged. The PySide6 runtime pin is unchanged.
+
 ## [1.3.0] - 2026-12-03
 
 ### Changed
