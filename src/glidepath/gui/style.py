@@ -24,6 +24,8 @@ from PySide6.QtGui import QColor, QIcon, QPalette, QPixmap
 if TYPE_CHECKING:
     from PySide6.QtWidgets import QApplication
 
+_MIN_POINT_SIZE = 10
+
 ACCENT = "#1e6d59"
 """The single accent colour — the brand tile's green: buttons, focus,
 selections, the active tab underline."""
@@ -34,9 +36,9 @@ read as small text."""
 _ACCENT_HOVER = "#195b4a"
 _ACCENT_PRESSED = "#144a3c"
 _ACCENT_DISABLED = "#a3c4b9"
-_WINDOW = "#e9eeeb"
+_WINDOW = "#f3f6f4"
 _CARD = "#ffffff"
-_BORDER = "#d3dbd5"
+_BORDER = "#d7e1db"
 _TEXT = "#1f2523"
 _MUTED = "#5c6663"
 _DISABLED_TEXT = "#95a09b"
@@ -106,6 +108,30 @@ pass for text boxes. Stylesheets load images by path, so this is the
 asset's location in the installed package."""
 
 STYLESHEET = f"""
+QTabWidget#navigation::pane {{
+    border: none;
+}}
+QTabWidget#navigation > QTabBar::tab {{
+    padding: 14px 18px;
+    font-size: 11pt;
+}}
+QLabel#savingsAmount {{
+    font-size: 30pt;
+    font-weight: bold;
+}}
+QLabel#summaryTitle {{
+    font-size: 13pt;
+    font-weight: 600;
+    color: {ACCENT_TEXT};
+}}
+QFrame#savingsCard {{
+    background: {_CARD};
+    border: 1px solid {_BORDER};
+    border-radius: 14px;
+}}
+QListWidget#stepList::item {{
+    padding: 10px 9px;
+}}
 QGroupBox {{
     background: {_CARD};
     border: 1px solid {_BORDER};
@@ -155,7 +181,7 @@ QPushButton {{
     background: {_CARD};
     border: 1px solid {_BORDER};
     border-radius: 6px;
-    padding: 6px 16px;
+    padding: 8px 16px;
 }}
 QPushButton:hover {{
     background: {_TINT_HOVER};
@@ -216,6 +242,9 @@ QTableWidget {{
     gridline-color: {_ALT_ROW};
     selection-background-color: {_TINT_PRESSED};
     selection-color: {_TEXT};
+}}
+QTableWidget::item {{
+    padding: 4px 9px;
 }}
 QHeaderView::section {{
     background: {_HEADER_BG};
@@ -403,6 +432,10 @@ def wordmark_pixmap() -> QPixmap:
 def apply_theme(app: QApplication) -> None:
     """Apply the theme to the whole application (module docstring)."""
     app.setStyle("Fusion")
+    font = app.font()
+    if 0 < font.pointSizeF() < _MIN_POINT_SIZE:
+        font.setPointSize(_MIN_POINT_SIZE)
+        app.setFont(font)
     palette = app.palette()
     palette.setColor(QPalette.ColorRole.Window, QColor(_WINDOW))
     palette.setColor(QPalette.ColorRole.Base, QColor(_CARD))

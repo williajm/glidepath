@@ -49,7 +49,7 @@ _HUNDRED = Decimal(100)
 
 RETIREMENT_HEADING: Final = "When can I retire?"
 
-RETIREMENT_RATE_LABEL: Final = "Replacement rate (%)"
+RETIREMENT_RATE_LABEL: Final = "Percentage of gross pay (%)"
 
 DEFAULT_RETIREMENT_RATE_VALUE: Final = "66"
 
@@ -60,15 +60,15 @@ DEFAULT_RETIREMENT_SUCCESS_VALUE: Final = "90"
 FIND_RETIREMENT_AGE_LABEL: Final = "Find earliest age"
 
 NO_RETIREMENT_MESSAGE: Final = (
-    "No answer yet — choose a replacement rate, then press Find earliest age."
+    "No answer yet — choose a percentage of gross pay, then press Find earliest age."
 )
 
 RETIREMENT_NO_PLAN_MESSAGE: Final = (
-    "Save facts on the Facts tab before asking when you can retire."
+    "Update the projection in Your plan before asking when you can retire."
 )
 
 RETIREMENT_NO_INCOME_MESSAGE: Final = (
-    "Add employment income on the Facts tab — the target income is a share of it."
+    "Add employment income in Your plan — the target income is a share of it."
 )
 
 RETIREMENT_PERSON_LABEL: Final = "Whose retirement age"
@@ -76,7 +76,7 @@ RETIREMENT_PERSON_LABEL: Final = "Whose retirement age"
 RETIREMENT_PERSON_MESSAGE: Final = "Pick whose retirement age to search."
 
 RETIREMENT_RATE_MESSAGE: Final = (
-    "The replacement rate needs a whole number between 1 and 100."
+    "The percentage of gross pay needs a whole number between 1 and 100."
 )
 
 RETIREMENT_SUCCESS_MESSAGE: Final = (

@@ -78,12 +78,10 @@ once and reopen the terminal. To move to a newer release later, run
 
 ## Step 2 — First launch
 
-Read and accept the disclaimer. The app then opens with an **example
-plan** already entered and projected, so every tab has something to
-show; a note under the form's buttons reminds you that it is example
-data, not yours. You can look around the tabs with it, then either
-overwrite its values with your own or press **Clear the form** to start
-blank.
+Read and accept the disclaimer. **Overview** opens on a labelled
+example. Choose **Explore example** to look around, **Start my plan**
+to begin with a blank form, or **Open plan…** to load a file.
+Glidepath reopens your last saved or opened plan on later launches.
 
 Everything stays on your computer. Nothing is transmitted anywhere.
 
@@ -91,7 +89,7 @@ Everything stays on your computer. Nothing is transmitted anywhere.
 
 The projection is built from **facts** you state and **choices** you
 make; the app never guesses either. Collecting these before you start
-makes the Facts tab a five-minute job. Only the starred items are
+makes **Your plan** quicker to complete. Only the starred items are
 required — leave anything else blank if it does not apply.
 
 **About you**
@@ -147,19 +145,17 @@ statement
 **A partner** — the same set of facts for them, entered in the partner
 sections; the app then models the household together.
 
-## Step 4 — Enter it on the Facts tab
+## Step 4 — Fill in Your plan
 
 <p align="center">
-  <img src="screenshots/facts.png" alt="The Facts tab: About you, Household spending, and State pension cards with the example plan's values filled in" width="700">
+  <img src="screenshots/facts.png" alt="Your plan with the example details in Simple view" width="700">
 </p>
 
-1. The form opens in the **Simple** view, which asks only who you are
-   and what you have: your details on **You**, and one card per
-   account on **Accounts** (press *Add an account* for each). Switch
-   to **Detailed** for everything else — **Spending**, **Retirement
-   income**, your **State Pension** forecast, **DB pensions** — and
-   pick any step in the list on the left. Both views are the same
-   form: anything you fill in shows in either.
+1. In **Simple**, choose **You** to enter your details, **Spending** for
+   your optional annual retirement target and **Accounts** for each
+   pension or savings account. Choose **Partner** to plan together.
+   **Detailed** adds retirement income options, State Pension forecasts
+   and defined benefit pensions. Both views share the same form.
 2. Fields marked `*` are required. Hover any field for its guidance;
    in Detailed, each section's **More options** reveals the rarely
    needed fields. Dates can be typed as `YYYY-MM-DD` or picked from
@@ -168,35 +164,38 @@ sections; the app then models the household together.
    drawdown only (the default — everything stays invested and is drawn
    as needed) or an annuity/mix, and which drawdown withdrawal strategy
    to model. The defaults are fine to start with.
-4. Press **Save facts and project**. If anything cannot be read, the
-   message under the buttons and a note under each affected field say
-   what to fix, and nothing is saved until it parses.
-
-The projection runs immediately and the other tabs fill in.
+4. Press **Update projection**. Glidepath takes you to any fields that
+   need correcting. A successful update opens **Overview**. Use
+   **File → Save plan** to keep your plan on disk.
 
 ## Step 5 — Read the projection
 
 <p align="center">
-  <img src="screenshots/charts.png" alt="The Charts tab: the Monte Carlo fan chart beside the success-rate readout and the retirement-age and backtest cards" width="700">
+  <img src="screenshots/charts.png" alt="Overview with estimated retirement savings and the projected balance by tax year" width="700">
 </p>
 
-The **Charts** tab draws one bar per tax year, labelled with the year
-and your age at its start: wrapper balances, where each year's income
-comes from, and tax due. Hover any bar for the exact figures, switch
-between **Chart** and **Table**, and use the basis toggle to view
-today's money (real) or cash-of-the-day (nominal). A shortfall in any
-year — a spending need the plan could not meet — is the sign that the
-plan runs out.
+**Overview** shows total savings in today's money under one set of
+average returns. It reads the last tax year end before retirement, or
+the first projected year end if already retired or retiring this tax
+year. For a couple it uses the later retirement date. The chart labels
+each tax year by its start year. The first and last years may be partial.
 
-The cards beside the charts answer the questions people actually ask:
+If you enter spending, the summary shows whether the plan covers it.
+A shortfall can also include tax the plan could not pay. If you leave
+spending blank, the projection still shows savings but cannot tell you
+whether your spending is affordable.
 
-- **Monte Carlo** — switch the run mode to Monte Carlo, choose the
-  number of paths and a seed, and press **Run Monte Carlo**. You get
-  the success rate, the probability of ruin, and a fan chart on its own
-  tab showing the spread of outcomes; the same seed always reproduces
-  the same result.
-- **When can I retire?** — set the replacement rate (66% of your gross
-  employment income by default) and press **Find earliest age**.
+Choose **Charts and simulations** to see individual accounts, income
+and tax. Hover over a bar for the figures, switch between **Chart**
+and **Table**, or change the money basis. Choose **Simulate market
+uncertainty (Monte Carlo)**, set the paths and seed, then select **Run
+Monte Carlo** for the success rate, probability of ruin and fan chart.
+The same inputs and seed reproduce the same result.
+
+Expand **Retirement tools and backtesting** for three more questions.
+
+- **When can I retire?** — set the percentage of gross pay (66%
+  by default) and press **Find earliest age**.
 - **How much can I draw down?** — pick a retirement age and press
   **Find sustainable income** for the highest net income, in today's
   money, the plan sustains from that age.
@@ -211,20 +210,21 @@ your inputs.
 ## Step 6 — Adjust the assumptions (growth rate, inflation, fees…)
 
 <p align="center">
-  <img src="screenshots/stated_vs_assumed.png" alt="The Stated vs assumed tab: tables of stated facts, choices in effect, and assumptions used with their sources" width="700">
+  <img src="screenshots/stated_vs_assumed.png" alt="Assumptions with the selected estimate’s source and date" width="700">
 </p>
 
 Everything the projection needed that you did not state is an
 **assumption** the app supplied — investment growth, inflation, fees,
-how long to plan for. The **Stated vs assumed** tab lists every one
+how long to plan for. The **Assumptions** tab lists every one
 with its value, its source, the date it was recorded, and whether it is
-the *Shipped default* or *Your override*.
+the *Glidepath default* or *Your override*.
 
 To change one:
 
-1. Open the **Stated vs assumed** tab and find the row in the
+1. Open the **Assumptions** tab and find the row in the
    assumptions table.
-2. **Double-click it.** A prompt asks for the new value; the projection
+2. Check its source and date below the table. Choose **Edit assumption**
+   or double-click the row. Enter a new value. The projection
    re-runs the moment you confirm, and the row's status changes to
    *Your override*.
 3. To go back to the default, double-click again and leave the value
@@ -236,7 +236,7 @@ equity return with 2% inflation is 6% in cash terms.
 
 The assumptions most people want to look at first:
 
-| Row on the tab | Shipped default | What it does |
+| Row on the tab | Glidepath default | What it does |
 | --- | --- | --- |
 | Equity return (above inflation) | `0.04` (4%/yr) | **The growth rate** — real return on the equity part of every account |
 | Bond return (above inflation) | `0.005` (0.5%/yr) | Real return on the bond part |
@@ -273,13 +273,22 @@ Your overrides are saved with the plan and shown as *Your override*
 everywhere the plan is reported — so a projection can always answer
 "which of these numbers did I state, and which did the app assume?"
 
-## Step 7 — Try what-ifs on the Scenarios tab
+## Step 7 — Compare retirement ages
 
-Overrides on the Stated vs assumed tab change *the* plan. To compare
-alternatives side by side without touching it, use **Scenarios**:
+Choose **Try another age** on Overview, or open **What if?**. Enter
+a retirement age and select **Compare**. The dashed line shows the
+current plan. Only your retirement age changes in the preview. For
+couples, your partner keeps their planned age.
+
+<p align="center">
+  <img src="screenshots/what_if.png" alt="What if? comparing the example plan with retirement two years earlier" width="700">
+</p>
+
+The comparison is temporary. To save alternatives with your plan,
+open **Named scenarios**.
 
 1. Press **Add scenario…** and name it (say, "Retire at 60").
-2. Press **Add override…**, pick what to change — one of your choices
+2. Press **Change a value…**, pick what to change — one of your choices
    (retirement age, a contribution, the withdrawal strategy) or an
    assumption (such as the equity return) — and enter the value.
 3. The comparison table and chart show every scenario against the

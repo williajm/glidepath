@@ -381,5 +381,5 @@ def state_with_override(
 def facts_saved_message(state: PlanState) -> str:
     """The status line after a successful facts capture."""
     if state.run_error is not None:
-        return f"Facts saved, but the projection failed: {state.run_error}"
-    return "Facts saved and projection run — see the stated-vs-assumed view."
+        return f"The projection failed: {state.run_error}"
+    return "Projection updated. Use File → Save plan to keep your changes."

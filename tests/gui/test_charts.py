@@ -1079,7 +1079,7 @@ class TestMainWindowChartsFlow:
         """
         pane = window.charts_pane
         buttons = {button.text(): button for button in pane.findChildren(QRadioButton)}
-        buttons["Monte Carlo"].click()
+        buttons["Simulate market uncertainty (Monte Carlo)"].click()
         assert not pane.seed_edit.isHidden()
         pane.seed_edit.setText("7")
         pane.paths_edit.setText("2")
@@ -1103,7 +1103,7 @@ class TestMainWindowChartsFlow:
         assert len(view.chart().series()) == 1
         fan_view = chart_view_at(pane, 3)
         assert len(fan_view.chart().series()) == 6
-        buttons["Deterministic"].click()
+        buttons["Average returns"].click()
         assert pane.seed_edit.isHidden()
         assert pane.chart_tabs.count() == 3
         deterministic_view = chart_view_at(pane, 0)
@@ -1115,7 +1115,7 @@ class TestMainWindowChartsFlow:
         """Overlapping runs would race over the session state."""
         pane = window.charts_pane
         buttons = {button.text(): button for button in pane.findChildren(QRadioButton)}
-        buttons["Monte Carlo"].click()
+        buttons["Simulate market uncertainty (Monte Carlo)"].click()
         pane.seed_edit.setText("7")
         pane.paths_edit.setText("2")
         pane.run_button.click()
@@ -1127,7 +1127,7 @@ class TestMainWindowChartsFlow:
         """A result computed from a replaced state never lands (9.13)."""
         pane = window.charts_pane
         buttons = {button.text(): button for button in pane.findChildren(QRadioButton)}
-        buttons["Monte Carlo"].click()
+        buttons["Simulate market uncertainty (Monte Carlo)"].click()
         pane.seed_edit.setText("7")
         pane.paths_edit.setText("2")
         pane.run_button.click()
@@ -1145,7 +1145,7 @@ class TestMainWindowChartsFlow:
         """A scenario change re-renders the charts without the old run."""
         pane = window.charts_pane
         buttons = {button.text(): button for button in pane.findChildren(QRadioButton)}
-        buttons["Monte Carlo"].click()
+        buttons["Simulate market uncertainty (Monte Carlo)"].click()
         pane.seed_edit.setText("7")
         pane.paths_edit.setText("2")
         pane.run_button.click()
@@ -1229,7 +1229,7 @@ class TestMainWindowRetirementFlow:
         """
         pane = window.charts_pane
         buttons = {button.text(): button for button in pane.findChildren(QRadioButton)}
-        buttons["Monte Carlo"].click()
+        buttons["Simulate market uncertainty (Monte Carlo)"].click()
         pane.seed_edit.setText("7")
         pane.paths_edit.setText("2")
         pane.run_button.click()
@@ -1447,7 +1447,7 @@ class TestSlowRunHandlerGuards:
         facts.submit_button.click()
         pane = window.charts_pane
         buttons = {button.text(): button for button in pane.findChildren(QRadioButton)}
-        buttons["Monte Carlo"].click()
+        buttons["Simulate market uncertainty (Monte Carlo)"].click()
         pane.seed_edit.setText("7")
         pane.paths_edit.setText("2")
         pane.run_button.click()

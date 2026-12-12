@@ -26,6 +26,7 @@ from PySide6.QtWidgets import (
     QDialogButtonBox,
     QFileDialog,
     QGroupBox,
+    QHBoxLayout,
     QLabel,
     QMainWindow,
     QMessageBox,
@@ -82,6 +83,7 @@ from glidepath.app import (
     load_state,
     metric_from_key,
     monte_carlo_running_status,
+    overview,
     parse_facts_form,
     plan_display_name,
     plan_entity_ids,
@@ -105,6 +107,7 @@ from glidepath.app import (
 from glidepath.gui.charts import ChartsPane, ChartsPaneCallbacks, chart_image
 from glidepath.gui.forms import FactsEntryPane
 from glidepath.gui.inspector import InspectorPane
+from glidepath.gui.overview import ProjectionPage
 from glidepath.gui.scenarios import ScenariosPane, ScenariosPaneCallbacks
 from glidepath.gui.style import wordmark_pixmap
 
@@ -325,14 +328,74 @@ class MainWindow(QMainWindow):
             )
         )
         self.inspector_pane = InspectorPane(self._handle_override)
-        tabs = QTabWidget(self)
-        tabs.addTab(self.facts_pane, view_model.facts_tab_label)
-        tabs.addTab(self.charts_pane, view_model.charts_tab_label)
-        tabs.addTab(self.scenarios_pane, view_model.scenarios_tab_label)
-        tabs.addTab(self.inspector_pane, view_model.inspector_tab_label)
-        self.setCentralWidget(tabs)
+        self._build_navigation(view_model)
         self._load_example()
         self._build_menus(view_model)
+
+    def _build_navigation(self, view_model: ShellViewModel) -> None:
+        """Open on the projection, with the example clearly labelled across tabs."""
+        self.home = ProjectionPage(self.charts_pane)
+        self.what_if = ProjectionPage(self.scenarios_pane, compare=True)
+        self.tabs = QTabWidget(self)
+        self.tabs.setObjectName("navigation")
+        self.tabs.addTab(self.home, view_model.charts_tab_label)
+        self.tabs.addTab(self.facts_pane, view_model.facts_tab_label)
+        self.tabs.addTab(self.what_if, view_model.scenarios_tab_label)
+        self.tabs.addTab(self.inspector_pane, view_model.inspector_tab_label)
+        self.setCentralWidget(self.tabs)
+        for page in (self.home, self.what_if):
+            page.edit.clicked.connect(
+                lambda: self.tabs.setCurrentWidget(self.facts_pane)
+            )
+            page.assumptions.clicked.connect(self._show_assumptions)
+        self.home.action.clicked.connect(self._try_age)
+        self.what_if.compare_requested.connect(self._compare_age)
+        self.example_bar = QWidget()
+        row = QHBoxLayout(self.example_bar)
+        row.setContentsMargins(0, 0, 12, 0)
+        self.start_button = QPushButton(overview.START_PLAN)
+        self.start_button.setObjectName("primaryButton")
+        self.start_button.clicked.connect(self.facts_pane.clear)
+        self.open_button = QPushButton(view_model.file_menu.open_label)
+        self.open_button.clicked.connect(self.open_plan_dialog)
+        self.explore_button = QPushButton(overview.EXPLORE)
+        self.explore_button.clicked.connect(self._explore)
+        row.addWidget(QLabel(overview.EXAMPLE))
+        row.addWidget(self.explore_button)
+        row.addWidget(self.open_button)
+        row.addWidget(self.start_button)
+        brand = QLabel()
+        brand.setContentsMargins(16, 0, 12, 10)
+        brand.setPixmap(
+            wordmark_pixmap().scaledToHeight(
+                24, Qt.TransformationMode.SmoothTransformation
+            )
+        )
+        self.tabs.setCornerWidget(brand, Qt.Corner.TopLeftCorner)
+        self.menuBar().setCornerWidget(self.example_bar)
+
+    def _explore(self) -> None:
+        """Keep the example label in view after dismissing the launch actions."""
+        self.explore_button.hide()
+        self.open_button.hide()
+        self._show_overview()
+
+    def _show_overview(self) -> None:
+        self.home.show_summary()
+        self.tabs.setCurrentWidget(self.home)
+
+    def _show_assumptions(self) -> None:
+        self.inspector_pane.sections.setCurrentIndex(0)
+        self.tabs.setCurrentWidget(self.inspector_pane)
+
+    def _try_age(self) -> None:
+        self.what_if.show_summary()
+        self.tabs.setCurrentWidget(self.what_if)
+        self.what_if.age.setFocus()
+        self.what_if.age.selectAll()
+
+    def _compare_age(self, age: str) -> None:
+        self.what_if.refresh(overview.preview_age(self._state, age))
 
     def _build_menus(self, view_model: ShellViewModel) -> None:
         """Populate the menu bar from the shell view model.
@@ -394,6 +457,8 @@ class MainWindow(QMainWindow):
         if outcome.state is None:
             return False
         self._state = outcome.state
+        self.example_bar.hide()
+        self._show_overview()
         self._plan_path = path
         self._remember_plan_path(path)
         household = outcome.state.household
@@ -640,6 +705,7 @@ class MainWindow(QMainWindow):
         self.facts_pane.set_form_data(example_facts_form_data())
         self._handle_facts_submitted(self.facts_pane.form_data())
         self._state = state_marked_saved(self._state)
+        self.example_bar.show()
         self.facts_pane.status_label.setText(self._view_model.facts_form.example_note)
 
     def _handle_cleared(self) -> str | None:
@@ -653,6 +719,11 @@ class MainWindow(QMainWindow):
             return None
         self._state = initial_plan_state()
         self._plan_path = None
+        self.example_bar.hide()
+        self.tabs.setCurrentWidget(self.facts_pane)
+        self.facts_pane.show_step("you")
+        self.home.show_summary()
+        self.what_if.show_summary()
         self._refresh_result_panes()
         return self._view_model.facts_form.cleared_note
 
@@ -673,6 +744,9 @@ class MainWindow(QMainWindow):
                 errors=result.errors,
             )
         self._state = state_with_household(self._state, result.household, today=today)
+        self.example_bar.hide()
+        if self._state.result is not None:
+            self._show_overview()
         # Rows typed fresh mint their entity ids at parse time; seeding
         # them back means the next resubmission edits the same entities
         # instead of minting again and orphaning overrides (§4.3).
@@ -1006,6 +1080,9 @@ class MainWindow(QMainWindow):
 
     def _refresh_result_panes(self) -> None:
         """Re-render every pane that reads the session's projection."""
+        summary = overview.build_overview(self._state)
+        self.home.refresh(summary)
+        self.what_if.refresh(summary)
         self._refresh_charts_pane()
         self._refresh_scenarios_pane()
         self.inspector_pane.refresh(build_inspector_view_model(self._state))

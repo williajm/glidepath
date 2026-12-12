@@ -64,7 +64,7 @@ REPORT_FILE_SUFFIX: Final = ".pdf"
 REPORT_FILE_FILTER: Final = "Plan report (*.pdf)"
 
 NOTHING_TO_EXPORT_MESSAGE: Final = (
-    "Nothing to export yet — save facts on the Facts tab first."
+    "Nothing to export yet — update the projection in Your plan first."
 )
 
 REPORT_EXPORT_FAILED_PREFIX: Final = "Could not export the report: "

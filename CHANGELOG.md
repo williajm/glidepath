@@ -9,6 +9,16 @@ in the release PR and becomes the GitHub Release notes verbatim.
 
 ## [Unreleased]
 
+### Changed
+
+- Overview now opens with projected savings, a spending check and a
+  chart in today's money. Try another retirement age under What if?
+  without changing the plan. Charts and simulations includes the
+  detailed figures, retirement tools and backtesting.
+- Your plan includes optional spending in Simple view. Update projection
+  applies edits and File → Save plan writes them to disk. Assumptions
+  shows one table at a time with the selected source and date.
+
 ### Security
 
 - Development tooling refreshed under the 7-day cooldown (cutoff

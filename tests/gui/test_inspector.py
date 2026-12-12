@@ -198,7 +198,9 @@ class TestRendering:
         """No stale balances → the roll-forward section stays hidden."""
         pane = refreshed_pane()
         assert pane.roll_forwards_table.rowCount() == 0
-        assert not pane.roll_forwards_table.isVisibleTo(pane)
+        assert not pane.sections.isTabVisible(
+            pane.sections.indexOf(pane.roll_forwards_table)
+        )
 
     def test_roll_forwards_table_renders_rows(self) -> None:
         """A rolled-forward balance renders and the section shows (#72)."""
@@ -216,6 +218,9 @@ class TestRendering:
         item = pane.roll_forwards_table.item(0, 4)
         assert item is not None
         assert item.text() == "£46,321.09"
+        index = pane.sections.indexOf(pane.roll_forwards_table)
+        assert pane.sections.isTabVisible(index)
+        pane.sections.setCurrentIndex(index)
         assert pane.roll_forwards_table.isVisibleTo(pane)
 
     def test_structure_table_renders_entity_rows(self) -> None:

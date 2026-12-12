@@ -44,7 +44,7 @@ NO_BACKTEST_MESSAGE: Final = (
 )
 
 BACKTEST_NO_PLAN_MESSAGE: Final = (
-    "Save facts on the Facts tab before running a backtest."
+    "Update the projection in Your plan before running a backtest."
 )
 
 BACKTEST_FAILED_PREFIX: Final = "The backtest failed: "

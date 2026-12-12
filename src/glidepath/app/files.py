@@ -64,7 +64,7 @@ UNSAVED_CHANGES_PROMPT: Final = (
 )
 
 NOTHING_TO_SAVE_MESSAGE: Final = (
-    "Nothing to save yet — save facts on the Facts tab first."
+    "Nothing to save yet — update the projection in Your plan first."
 )
 
 _SAVE_FAILED_PREFIX: Final = "Could not save the plan: "
@@ -80,7 +80,7 @@ _UNREPRESENTABLE_MESSAGE: Final = (
 
 _DEFAULTS_MOVED_NOTE: Final = (
     "Note: the shipped default assumptions have changed since this plan "
-    "was last saved — review the stated-vs-assumed view."
+    "was last saved — review Assumptions."
 )
 
 
