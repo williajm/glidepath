@@ -45,7 +45,8 @@ def test_published_downloads(
 
 def test_missing_download_stops_deployment() -> None:
     """Keep the live website intact when the release metadata is unusable."""
+    assets = {"unrelated.exe"}
     with pytest.raises(ValueError, match="Missing Windows download"):
-        site_downloads.render_downloads("", "v1.4.0", {"unrelated.exe"})
+        site_downloads.render_downloads("", "v1.4.0", assets)
     with pytest.raises(ValueError, match="Unexpected release tag"):
-        site_downloads.render_downloads("", "v1.4.0/other", set())
+        site_downloads.render_downloads("", "v1.4.0/other", assets)
