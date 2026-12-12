@@ -119,6 +119,26 @@ jobs:
           VIRTUAL_ENV=smoke-sdist uv run --no-project \
             python scripts/smoke_test_artifact.py
 
+  # Exercise the installer on the same runner as the release build. The
+  # expensive Nuitka compile and the real payload only run on release tags.
+  windows-installer:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compile the installer with a sample payload
+        run: |
+          New-Item -ItemType Directory -Path windows-release | Out-Null
+          Set-Content windows-release/glidepath-1.0.0-windows-x64.exe 'New application payload'
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q /DAppVersion=1.0.0 scripts/glidepath.iss
+
+      - name: Test installation, upgrade, shortcut and uninstall
+        run: ./tests/windows/test_installer.ps1 -Version 1.0.0
+
   # glidepath is a desktop app whose primary platform is Windows; the full
   # test suite (including the offscreen GUI tests and the Windows-specific
   # file-handling paths) must pass natively there, not just on Linux. Lint,

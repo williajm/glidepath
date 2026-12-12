@@ -12,26 +12,26 @@ glidepath".
 
 ## Step 1 — Install
 
-### Windows: download and run
+### Windows x64
 
-From **v1.1.0**, a single executable is available for Windows x64.
-You do not need Python, uv or a terminal.
+1. Visit [Glidepath downloads](https://williajm.github.io/glidepath/#windows-download)
+   and choose **Download for Windows**. Python is included.
+2. From v1.4.0, open the file ending in `-setup.exe` and choose **Install**.
+   It installs for your Windows account.
+3. Open **Glidepath** from your Start menu. Continue to **Step 2** below.
 
-1. Open the [latest GitHub Release](https://github.com/williajm/glidepath/releases/latest).
-2. Expand **Assets** if needed and download `glidepath-X.Y.Z-windows-x64.exe`.
-3. Move it to a folder where you want to keep the app, then double-click it.
+To update, close Glidepath and run the new installer. To uninstall,
+find Glidepath in **Settings → Apps → Installed apps**. Your saved
+`.glidepath.json` files stay where you put them.
 
-This is the app itself, so there is no installation wizard. You can create
-a shortcut yourself. When a new version is released, close the app and
-download the newer executable; keep your saved `.glidepath.json` plans.
+**Prefer a portable app?** Download the portable EXE, keep it in a
+folder of your choice and double-click it to launch. Older releases
+only have this option. To update, close the app and replace the EXE.
+If you switch to the installer, open your existing plan from **File**.
 
-The executable is not yet signed with a Windows publisher certificate.
-Windows may show **“Windows protected your PC”** or **“unrecognised app”**.
-Check that you downloaded it from this repository's release before deciding
-whether to proceed. Windows may remember that choice for the same file.
-
-If the latest release does not list an `.exe` yet, use the uv route below.
-Otherwise, continue to **Step 2 — First launch**.
+Both downloads are unsigned. Windows may show **“Windows protected your PC”**
+or an unknown publisher warning. Check that the file came from the
+[official release](https://github.com/williajm/glidepath/releases/latest).
 
 ### Install with uv
 
@@ -59,7 +59,7 @@ fetches the Python it needs — you do not need Python installed first.
 2. **Install glidepath:**
 
    ```sh
-   uv tool install glidepath
+   uv tool install --python 3.14 glidepath
    ```
 
    This downloads glidepath and everything it needs (including the

@@ -114,22 +114,18 @@ based solely on this tool.
 
 ### Windows download
 
-From **v1.1.0**, Windows x64 users can run Glidepath without Python, uv
-or terminal commands:
+**[Download for Windows x64](https://williajm.github.io/glidepath/#windows-download)**.
+Both options include Python and run without a terminal.
 
-1. Open the [latest GitHub Release](https://github.com/williajm/glidepath/releases/latest).
-2. Under **Assets**, download `glidepath-X.Y.Z-windows-x64.exe`.
-3. Keep it in a folder of your choice and double-click it to launch.
+- **Installer (from v1.4.0)** — open the setup file, choose **Install**
+  and launch Glidepath from the Start menu. To update, close the app
+  and run the new installer. Remove it from **Settings → Apps → Installed apps**.
+- **Portable EXE** — keep the file wherever you like and double-click
+  it to run. To update, close Glidepath and replace the EXE.
 
-This is a runnable app, not an installer; it does not add shortcuts or
-update itself. For a newer version, close Glidepath and download the new
-executable. Your saved `.glidepath.json` plans stay where you put them.
-
-The executable is **not yet signed with a Windows publisher certificate**.
-Windows may show “Windows protected your PC” or “unrecognised app”. Check
-that the file came from this repository's release before deciding whether
-to proceed. GitHub build provenance does not remove that warning.
-If the latest release has no `.exe` yet, use the uv installation below.
+Your saved `.glidepath.json` plans stay where you put them. The downloads
+are **unsigned**, so Windows may show an unknown publisher warning.
+Check the files against the [official release](https://github.com/williajm/glidepath/releases/latest).
 
 Runtime licences and attribution notices are included in the executable
 and in the release's `glidepath-X.Y.Z-third-party-licences.zip` download.
@@ -159,7 +155,7 @@ needs — you do not need Python installed first.
 2. **Install glidepath:**
 
    ```sh
-   uv tool install glidepath
+   uv tool install --python 3.14 glidepath
    ```
 
 3. **Launch it:**
@@ -170,10 +166,11 @@ needs — you do not need Python installed first.
 
 If the shell cannot find `glidepath` afterwards, run
 `uv tool update-shell` once and reopen the terminal. Upgrade to a new
-release later with `uv tool upgrade glidepath`. (`pipx install
-glidepath` works too. Glidepath is a desktop app distributed through
-PyPI, not a library — importing `glidepath` modules is not a supported
-API.)
+release later with `uv tool upgrade glidepath`. The current Qt dependency
+requires Python below 3.15 and Glidepath requires at least 3.14.
+If Python 3.14 is already installed, `pipx install --python 3.14 glidepath`
+is another option. Glidepath is a desktop app distributed through PyPI.
+Importing `glidepath` modules is outside the supported API.
 
 Or run straight from a checkout:
 

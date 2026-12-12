@@ -117,8 +117,9 @@ releases). Rules:
 - SemVer; the version lives in `[project] version`, released as a
   `vX.Y.Z` tag on `main`. Releases are tag + GitHub Release + PyPI
   (sdist/wheel via trusted publishing). Only release tags trigger the
-  Windows Nuitka build in `release.yml`; its tested single executable is
-  attached to the GitHub Release (planning §4.10, `docs/packaging.md`).
+  Windows Nuitka build in `release.yml`. Its tested portable executable and
+  per-user installer are attached to the GitHub Release (planning §4.10,
+  `docs/packaging.md`).
 - `CHANGELOG.md` (Keep a Changelog format) is curated in the release PR;
   the tagged version's section becomes the GitHub Release notes.
 - To cut a release, on a release branch based on up-to-date `main`:
@@ -132,8 +133,8 @@ releases). Rules:
   then creates the GitHub Release with the artifacts attached. The
   Windows build must also pass before PyPI publication; only Python
   packages are uploaded to PyPI. The runtime licence ZIP is attached alongside
-  the executable; all release artifacts carry build provenance. The executable
-  is not yet Authenticode-signed. Refresh `third-party-licences/` when changing
+  both Windows downloads. All release artifacts carry build provenance.
+  Neither EXE is Authenticode-signed. Refresh `third-party-licences/` when changing
   the bundled Python, PySide6 or Nuitka versions.
 
 ## Coding conventions
