@@ -87,7 +87,9 @@
   .hero h1 em { font-style: normal; color: var(--green); }
   .hero .sub { max-width: 44em; margin: 0 auto 14px; font-size: 1.12rem; }
   .hero .local { font-size: .95rem; color: var(--muted); margin-bottom: 32px; }
-  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+  .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .download-note { font-size: .9rem; color: var(--muted); margin: 12px 0 40px; }
+  #windows-download { scroll-margin-top: 80px; }
   .btn {
     display: inline-block; padding: 11px 22px; border-radius: 8px;
     font-weight: 600; font-size: .98rem; transition: transform .1s ease;
@@ -228,9 +230,10 @@
     </p>
     <p class="local">All data stays local on your machine; nothing is transmitted.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="#get-started">Get Glidepath</a>
-      <a class="btn btn-secondary" href="https://github.com/williajm/glidepath">View on GitHub</a>
+      <a class="btn btn-primary" href="{{windows_url}}">Download for Windows</a>
+      <a class="btn btn-secondary" href="#get-started">Other ways to install</a>
     </div>
+    <p class="download-note">Windows x64 &middot; {{release_tag}} &middot; No Python required</p>
     <div class="shot-frame">
       <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
       <img src="screenshots/charts.png" width="1120" height="780"
@@ -374,31 +377,32 @@
     </p>
     <div class="steps">
       <div class="install-option" id="windows-download">
-        <h3>Windows: download and run</h3>
-        <p>Windows executables are available in releases from <strong>v1.1.0</strong>.</p>
-        <p><a class="btn btn-primary" href="https://github.com/williajm/glidepath/releases/latest">Windows downloads &rarr;</a></p>
-        <ol>
-          <li>Open the latest release and look under <strong>Assets</strong>.</li>
-          <li>Download <code class="inline">glidepath-X.Y.Z-windows-x64.exe</code>.</li>
-          <li>Keep it in a folder of your choice and double-click to launch.</li>
-        </ol>
-        <p>The file is the app itself; there is no installation wizard. To
-          upgrade, close Glidepath and download the newer executable. Your
-          saved plans stay where you put them.</p>
-        <p class="install-note">The app is not yet signed with a Windows publisher
-          certificate. Windows may show &ldquo;Windows protected your PC&rdquo; or
-          &ldquo;unrecognised app&rdquo;. Check that your download came from this
-          repository&rsquo;s release before deciding whether to proceed.</p>
-        <p class="install-note">If the latest release has no <code class="inline">.exe</code>
-          yet, use the uv installation below.</p>
+        <h3>Windows x64 &middot; {{release_tag}}</h3>
+        <p><a class="btn btn-primary" href="{{windows_url}}">Download for Windows</a></p>
+        <!-- installer -->
+        <p>Open the downloaded setup file and choose Install. You can then
+          open Glidepath from the Start menu. To update, close Glidepath
+          and run the new installer. Your saved plans stay where you put them.</p>
+        <p>Prefer to run the app without installing it?
+          <a href="{{portable_url}}">Download the portable EXE</a> and
+          double-click it to launch.</p>
+        <!-- /installer -->
+        <!-- portable-only -->
+        <p>This release is portable only. Save the EXE in a folder of your
+          choice and double-click it to launch. The new Overview and installer
+          are coming in v1.4.0.</p>
+        <!-- /portable-only -->
+        <p class="install-note">Windows may show an unknown publisher warning
+          because the downloads are unsigned. You can check the files on the
+          <a href="https://github.com/williajm/glidepath/releases/latest">GitHub release page</a>.</p>
       </div>
-      <details class="install-option" open>
+      <details class="install-option">
         <summary>Install with uv &mdash; Linux, macOS or Windows</summary>
         <p><a href="https://docs.astral.sh/uv/">uv</a> installs Glidepath from PyPI
           and fetches the Python it needs. On macOS or Linux:</p>
 <pre><code><span class="p">$</span> curl -LsSf https://astral.sh/uv/install.sh | sh</code></pre>
         <p>Close and reopen the terminal, then install and launch Glidepath:</p>
-<pre><code><span class="p">$</span> uv tool install glidepath
+<pre><code><span class="p">$</span> uv tool install --python 3.14 glidepath
 <span class="p">$</span> glidepath</code></pre>
         <p>For Windows PowerShell commands and terminal setup, follow the
           <a href="https://github.com/williajm/glidepath#install-with-uv">uv installation instructions</a>.
@@ -408,7 +412,7 @@
         The <a href="https://github.com/williajm/glidepath/blob/main/docs/getting-started.md">getting-started guide</a>
         walks through what to gather, entering it, reading the projection,
         and changing the assumptions behind it.
-        <code class="inline">pipx install glidepath</code> works too. Or run
+        With Python 3.14, <code class="inline">pipx install glidepath</code> works too. Or run
         straight from a <a href="https://github.com/williajm/glidepath">checkout</a>:
         <code class="inline">uv run glidepath</code> installs the locked
         dependencies on first run.

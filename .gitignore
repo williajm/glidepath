@@ -221,5 +221,8 @@ __marimo__/
 # glidepath: generated locally by `make audit` / CI
 requirements-audit.txt
 
+# Staged Windows installer and portable executable
+/windows-release/
+
 # SonarQube scanner work directory
 .scannerwork/

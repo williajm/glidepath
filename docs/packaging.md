@@ -2,8 +2,9 @@
 
 The binary bundles Glidepath, Python, PySide6, icons and the UK data.
 Users do not need Python or uv to run the result. From v1.1.0,
-tagged GitHub Releases include a Windows x64 executable;
-the wheel and sdist continue to be published to PyPI.
+tagged GitHub Releases include a portable Windows x64 executable.
+From v1.4.0 the same executable also ships in a per-user installer.
+PyPI continues to receive the wheel and sdist.
 
 ## Build on Windows
 
@@ -89,6 +90,37 @@ charts, and a full Monte Carlo run on a Windows machine without Python. The
 automated smoke test complements that check; clearing PATH does not remove
 software installed on the build machine.
 
+## Windows installer
+
+The Windows 2025 runner includes Inno Setup 6. The installer packages
+the tested portable EXE as `%LOCALAPPDATA%\Programs\Glidepath\glidepath.exe`.
+It adds a Start menu shortcut and an Installed apps entry for the current
+user. Keep the Inno Setup AppId and installed filename stable for upgrades.
+The installer owns just the application and its integration files.
+Plans and settings are left in place.
+
+For a local build, first smoke-test the single executable above. With
+Inno Setup 6.3 or later installed, run these commands from the repository
+root on Windows.
+
+```powershell
+$version = uv run --locked python -c "import glidepath; print(glidepath.__version__)"
+New-Item -ItemType Directory -Force -Path windows-release | Out-Null
+Copy-Item build/nuitka/glidepath.exe "windows-release/glidepath-$version-windows-x64.exe"
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" scripts/glidepath.iss
+```
+
+The resulting `windows-release/glidepath-X.Y.Z-windows-x64-setup.exe`
+requires no administrator prompt. On a disposable Windows account, check
+the wizard, launch from Start, save a plan, upgrade and reopen the plan,
+then uninstall through Settings and check the plan is still there.
+
+The automated installer test runs only on clean GitHub-hosted Windows
+runners. It installs a previous test version, upgrades it, compares
+the installed file hash with the portable EXE, checks the shortcut and
+registration, then removes the app and checks a sample plan survived.
+PRs use a small placeholder file. Tagged builds use the tested app.
+
 ## Tagged releases in GitHub Actions
 
 The **Release** workflow runs when a `vX.Y.Z` tag is pushed. It validates
@@ -96,11 +128,12 @@ the tag against `main`, the project version and the changelog, and builds
 the Python packages before starting the Windows job. That job builds and
 tests the folder bundle first, then builds and tests the single executable
 using its final filename, `glidepath-X.Y.Z-windows-x64.exe`. The smoke report's
-version must match the tag. A failure blocks publication.
+version must match the tag. The installer must also pass the Windows
+checks above before publication.
 
 After both builds pass and the existing PyPI environment approval is given,
 the workflow publishes only the wheel and sdist to PyPI. It then attaches
-those files, the executable and the licence ZIP to the GitHub Release, with
+those files, the installer, portable EXE and licence ZIP to the GitHub Release, with
 build provenance covering each asset. This is separate from Windows code signing.
 Build diagnostics remain available as an Actions artifact.
 
@@ -113,8 +146,11 @@ the installed MSVC toolchain. It downloads Dependency Walker 2.2.6000 from
 its official site, verifies the SHA-256 pinned in `pyproject.toml`, and
 keeps it in a build-only cache. Other automatic tool downloads are declined.
 
-Nuitka 4.2 also offers an NSIS installer option. An installer, code signing
-and automatic updates remain follow-up work.
+After a successful release, Pages reads the latest published asset names
+from GitHub and rebuilds the static download links. The main button uses
+the portable EXE until a setup file ships. To preview those links locally,
+run `gh api repos/williajm/glidepath/releases/latest | python3 scripts/site_downloads.py`.
+Code signing and automatic updates remain follow-up work.
 
 References: [Nuitka distribution modes](https://nuitka.net/user-documentation/use-cases.html),
 [compiler requirements](https://nuitka.net/user-documentation/user-manual.html).

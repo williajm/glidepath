@@ -500,9 +500,18 @@ uv builds Nuitka in that environment so the all-groups audit covers them.
 There is no separate manual or PR binary workflow. The Windows build uses installed
 MSVC and a checksum-pinned Dependency Walker 2.2.6000 download, with other
 automatic tool downloads disabled. See `docs/packaging.md` for commands
-and the remaining manual clean-machine checks. Installers, Authenticode
-code signing and updates remain follow-up decisions. Build provenance
-does not replace Authenticode signing for Windows publisher trust.
+and the remaining manual clean-machine checks.
+
+**Windows installation (v1.4.0).** Inno Setup 6 on the Windows 2025
+runner packages the verified portable EXE in a per-user setup file,
+`glidepath-X.Y.Z-windows-x64-setup.exe`. A stable app ID supports upgrades
+in place. Setup adds Start menu and Installed apps entries and leaves
+plans and preferences to the user. The installer travels with the portable
+app in the attested GitHub release. PRs exercise the installer with sample
+files. Tags repeat the upgrade and uninstall checks with the real payload.
+Pages derives direct links from the latest published assets on site changes
+and after successful releases, keeping the portable download available
+throughout. Authenticode signing and automatic updates remain separate work.
 **Rejected:** CalVer
 (clashes with the existing 0.1.0 and with SemVer-style
 schema-migration discipline); long-lived PyPI API tokens in repo

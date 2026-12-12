@@ -9,12 +9,30 @@ in the release PR and becomes the GitHub Release notes verbatim.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-12
+
+Glidepath now opens with a simpler view of your retirement savings.
+Try a different retirement age without editing your plan. Existing
+plan files open unchanged.
+
+**Windows x64** · [Download the installer](https://github.com/williajm/glidepath/releases/download/v1.4.0/glidepath-1.4.0-windows-x64-setup.exe) · [Download the portable EXE](https://github.com/williajm/glidepath/releases/download/v1.4.0/glidepath-1.4.0-windows-x64.exe)
+
+Both downloads include Python. Windows may show an unknown publisher
+warning because the files are unsigned.
+
+### Added
+
+- The Windows installer adds Glidepath to your Start menu and Installed
+  apps for your account. Run a newer installer to update. The portable
+  download still runs directly.
+- The website links directly to the latest published Windows downloads.
+
 ### Changed
 
-- Overview now opens with projected savings, a spending check and a
-  chart in today's money. Try another retirement age under What if?
-  without changing the plan. Charts and simulations includes the
-  detailed figures, retirement tools and backtesting.
+- Overview shows projected savings, a spending check and a chart in
+  today's money. Open What if? to compare retirement ages, or choose
+  Charts and simulations for detailed figures and backtesting.
+
 - Your plan includes optional spending in Simple view. Update projection
   applies edits and File → Save plan writes them to disk. Assumptions
   shows one table at a time with the selected source and date.

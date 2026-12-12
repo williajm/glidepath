@@ -1,8 +1,5 @@
-# Deploys the GitHub Pages site (site/) on pushes to main. Actions are
-# pinned to commit SHAs (supply-chain policy — tags can be moved, SHAs
-# cannot). The site is plain static HTML; the build step just assembles
-# the artifact from site/ plus images that already live elsewhere in the
-# repo (screenshots, app icon), so nothing is duplicated in git.
+# Rebuild the static download links after publication as well as site edits.
+# Always use the default branch and published assets, never workflow artifacts.
 name: Pages
 
 on:
@@ -10,10 +7,14 @@ on:
     branches: [main]
     paths:
       - site/**
+      - scripts/site_downloads.py
       - docs/screenshots/**
       - src/glidepath/gui/assets/icon_32.png
       - .github/workflows/pages.yml
   workflow_dispatch:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
 
 permissions:
   contents: read
@@ -26,6 +27,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -33,11 +35,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Assemble site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
         run: |
           mkdir -p _site/screenshots
-          cp site/index.html _site/
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" | python3 scripts/site_downloads.py > _site/index.html
           cp docs/screenshots/*.png _site/screenshots/
           cp src/glidepath/gui/assets/icon_32.png _site/favicon.png
 
