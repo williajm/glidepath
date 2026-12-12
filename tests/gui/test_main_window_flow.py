@@ -79,7 +79,7 @@ class TestFactsToInspectorFlow:
         """Saving facts runs the projection and re-renders the inspector."""
         window = filled_window()
         window.facts_pane.submit_button.click()
-        assert "projection run" in window.facts_pane.status_label.text()
+        assert "Projection updated" in window.facts_pane.status_label.text()
         assert window.inspector_pane.facts_table.rowCount() > 0
         assert window.inspector_pane.decisions_table.rowCount() > 0
         assert "Projected" in window.inspector_pane.summary_label.text()
@@ -169,3 +169,82 @@ class TestFactsToInspectorFlow:
         assert pane.status_label.text() != ""
         assert after.value == before.value
         assert after.status == before.status
+
+
+class TestOverviewNavigation:
+    """The desktop entry points and controls take the user through real pages."""
+
+    def test_example_and_start_actions(self) -> None:
+        """The user can look around, then start free of the sample data."""
+        window = MainWindow(build_shell_view_model())
+        window.show()
+        assert window.tabs.currentWidget() is window.home
+        assert window.home.chart.isVisible()
+        assert window.example_bar.isVisible()
+        window.explore_button.click()
+        assert not window.explore_button.isVisible()
+        window.start_button.click()
+        assert window.tabs.currentWidget() is window.facts_pane
+        assert not window.example_bar.isVisible()
+        assert window.facts_pane.step_listed("spending")
+        assert not window.facts_pane.wrappers.forms
+        assert window.home.message.text()
+        window.facts_pane.submit_button.click()
+        assert window.tabs.currentWidget() is window.facts_pane
+
+    def test_age_comparison_then_edit(self) -> None:
+        """Comparisons are temporary and edits clear an old comparison."""
+        window = MainWindow(build_shell_view_model())
+        window.show()
+        original = window.home.amount.text()
+        window.home.action.click()
+        page = window.what_if
+        assert window.tabs.currentWidget() is page
+        assert page.age.text() == "62"
+        page.age.setText("60")
+        page.age.returnPressed.emit()
+        assert page.amount.text() != original
+        assert page.difference.text()
+        assert page.legend.isVisible()
+        assert window.home.amount.text() == original
+        assert window.scenarios_pane.scenario_list.count() == 0
+        assert len(page.chart.chart().series()) == 3
+        page.age.setText("invalid")
+        page.action.click()
+        assert page.message.isVisible()
+        assert page.amount.text() == original
+        page.age.setText("65")
+        page.action.click()
+        assert not page.message.isVisible()
+        page.edit.click()
+        facts = window.facts_pane
+        assert facts.isVisible()
+        assert facts.person_form.values()["target_retirement_age"] == "62"
+        facts.person_form.set_value("target_retirement_age", "61")
+        facts.submit_button.click()
+        assert window.tabs.currentWidget() is window.home
+        assert page.age.text() == "61"
+        assert page.amount.text() == window.home.amount.text()
+        assert not page.difference.text()
+
+    def test_tools_and_assumptions_remain_reachable(self) -> None:
+        """The detail page, tools and provenance table are keyboard controls."""
+        window = MainWindow(build_shell_view_model())
+        window.show()
+        window.home.more.click()
+        assert window.charts_pane.isVisible()
+        assert not window.charts_pane.retirement_button.isVisible()
+        window.charts_pane.tools_button.click()
+        assert window.charts_pane.retirement_button.isVisible()
+        assert window.charts_pane.drawdown_button.isVisible()
+        assert window.charts_pane.backtest_button.isVisible()
+        window.home.back.click()
+        assert window.home.chart.isVisible()
+        window.home.assumptions.click()
+        pane = window.inspector_pane
+        assert pane.assumptions_table.isVisible()
+        assert pane.source_note.text()
+        pane.assumptions_table.setCurrentCell(1, 0)
+        assert pane.assumption_row(1).source in pane.source_note.text()
+        pane.sections.setCurrentWidget(pane.facts_table)
+        assert not pane.source_note.isVisible()

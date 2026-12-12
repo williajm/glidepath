@@ -161,7 +161,7 @@ class TestProjectedCharts:
     def test_three_charts_in_order(self, view_model: ChartsViewModel) -> None:
         """Balances, income composition, and tax — the §5.2 surfaces."""
         titles = [chart.title for chart in view_model.charts]
-        assert titles == ["Wrapper balances", "Income composition", "Tax"]
+        assert titles == ["Savings over time", "Income composition", "Tax"]
         assert view_model.message == ""
 
     def test_real_is_the_default_basis(self, view_model: ChartsViewModel) -> None:

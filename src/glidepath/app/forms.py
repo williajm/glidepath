@@ -2254,6 +2254,7 @@ def _spending_section() -> SectionSpec:
     return SectionSpec(
         key="spending",
         title="Household spending",
+        level=FieldLevel.ESSENTIAL,
         summary="What you'll need each year in retirement, after tax.",
         description=(
             "Your annual spending need in today's money, after tax. Blank "
@@ -2267,6 +2268,7 @@ def _spending_section() -> SectionSpec:
                 key="annual_spending_real",
                 kind=FieldKind.MONEY,
                 label="Annual spending (today's money, net)",
+                level=FieldLevel.ESSENTIAL,
                 hint="e.g. 28000",
             ),
             FieldSpec(
@@ -2691,7 +2693,7 @@ def _annuity_purchase_section() -> SectionSpec:
             "stays invested in drawdown; add several purchases at "
             "different ages to annuitise in stages. Everything here is "
             "your choice; the annuity rates applied are assumptions, "
-            "shown in the stated-vs-assumed view."
+            "shown in Assumptions."
         ),
         repeatable=True,
         add_label="Add annuity purchase",
@@ -2874,15 +2876,10 @@ def build_facts_form_view_model() -> FactsFormViewModel:
         partner_wrapper=_partner_wrapper_section(),
         partner_db_pension=_partner_db_pension_section(),
         partner_annuity_purchase=_partner_annuity_purchase_section(),
-        submit_label="Save facts and project",
+        submit_label="Update projection",
         clear_label="Clear the form",
-        example_note=(
-            "This is an example plan so you can see glidepath's output "
-            "straight away — nothing here is your data. Replace the "
-            "values with your own facts and save, or clear the form to "
-            "start blank."
-        ),
-        cleared_note="Form cleared — enter your facts and save to project.",
+        example_note=("This is an example plan — nothing here is your data."),
+        cleared_note="Enter your details, then select Update projection.",
         add_partner_label="Add a partner",
         remove_partner_label="Remove partner",
         remove_partner_confirm=(
@@ -2924,10 +2921,7 @@ def build_facts_form_view_model() -> FactsFormViewModel:
             ),
         ),
         simple_view_note=(
-            "Simple asks only who you are and what you have. Switch to "
-            "Detailed to add a spending need, your State Pension "
-            "forecast (the full State Pension is assumed until you do), "
-            "DB pensions, annuities, withdrawal strategies and "
-            "statement dates."
+            "Use Detailed for pensions, income options and dates. "
+            "We assume a full State Pension unless you enter a forecast or exclude it."
         ),
     )

@@ -75,12 +75,12 @@ DEFAULT_CHART_BASIS: Final = ReportBasis.REAL
 BASIS_HEADING: Final = "Money basis"
 
 NO_PROJECTION_MESSAGE: Final = (
-    "No projection yet — save facts on the Facts tab to see charts."
+    "No projection yet — update the projection in Your plan to see charts."
 )
 
 RUN_FAILED_PREFIX: Final = "The projection failed: "
 
-BALANCES_CHART_TITLE: Final = "Wrapper balances"
+BALANCES_CHART_TITLE: Final = "Savings over time"
 
 INCOME_CHART_TITLE: Final = "Income composition"
 

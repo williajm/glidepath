@@ -71,7 +71,7 @@ NO_MONTE_CARLO_MESSAGE: Final = (
 )
 
 MONTE_CARLO_NO_PLAN_MESSAGE: Final = (
-    "Save facts on the Facts tab before running Monte Carlo."
+    "Update the projection in Your plan before running Monte Carlo."
 )
 
 MONTE_CARLO_SEED_MESSAGE: Final = "Monte Carlo needs a whole-number seed."
@@ -126,8 +126,8 @@ _KEY_BY_MODE: Final[Mapping[RunMode, str]] = {
 }
 
 _MODE_LABELS: Final[Mapping[str, str]] = {
-    "deterministic": "Deterministic",
-    "monte_carlo": "Monte Carlo",
+    "deterministic": "Average returns",
+    "monte_carlo": "Simulate market uncertainty (Monte Carlo)",
 }
 
 _UNKNOWN_MODE_MESSAGE: Final = "unknown run mode key"

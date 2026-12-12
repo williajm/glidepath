@@ -80,15 +80,15 @@ NAME_PROMPT_TITLE: Final = "Add scenario"
 
 NAME_PROMPT: Final = "Scenario name:"
 
-OVERRIDES_HEADING: Final = "Overrides — what this scenario changes"
+OVERRIDES_HEADING: Final = "Changes to your plan"
 
 OVERRIDES_COLUMNS: Final = ("Target", "Value", "Note", "Status")
 
-ADD_OVERRIDE_LABEL: Final = "Add override…"
+ADD_OVERRIDE_LABEL: Final = "Change a value…"
 
-REMOVE_OVERRIDE_LABEL: Final = "Remove override"
+REMOVE_OVERRIDE_LABEL: Final = "Remove change"
 
-TARGET_PROMPT_TITLE: Final = "Add override"
+TARGET_PROMPT_TITLE: Final = "Change a value"
 
 TARGET_PROMPT: Final = "What should this scenario change?"
 
@@ -122,7 +122,7 @@ VALID_STATUS: Final = "Ready"
 ORPHANED_OVERRIDE_STATUS: Final = "Orphaned — target no longer in the plan"
 
 NO_PLAN_MESSAGE: Final = (
-    "No plan yet — save facts on the Facts tab before building scenarios."
+    "No plan yet — update the projection in Your plan before building scenarios."
 )
 
 NO_SCENARIOS_MESSAGE: Final = (

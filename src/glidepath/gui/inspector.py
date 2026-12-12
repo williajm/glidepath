@@ -11,10 +11,12 @@ the app layer.
 from typing import TYPE_CHECKING
 
 from PySide6.QtWidgets import (
-    QGroupBox,
     QHBoxLayout,
+    QHeaderView,
     QInputDialog,
     QLabel,
+    QPushButton,
+    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -35,65 +37,61 @@ class InspectorPane(QWidget):
         on_override: Callable[[str, str], str | None],
         parent: QWidget | None = None,
     ) -> None:
-        """Build the stacked surface and wire the override callback.
-
-        Facts and choices share the top row; every other table gets the
-        full width, so no section is squeezed into a horizontal
-        scrollbar.
-        """
+        """Offer one full-width table at a time, starting on assumptions."""
         super().__init__(parent)
         self._on_override = on_override
         self._view_model: InspectorViewModel | None = None
-
-        self._facts_box = QGroupBox(self)
-        self.facts_table = read_only_table(self._facts_box)
-        facts_layout = QVBoxLayout(self._facts_box)
-        facts_layout.addWidget(self.facts_table)
-
-        self._roll_forwards_box = QGroupBox(self)
-        self.roll_forwards_table = read_only_table(self._roll_forwards_box)
-        roll_forwards_layout = QVBoxLayout(self._roll_forwards_box)
-        roll_forwards_layout.addWidget(self.roll_forwards_table)
-
-        self._assumptions_box = QGroupBox(self)
-        self.assumptions_table = read_only_table(self._assumptions_box)
+        self.sections = QTabWidget(self)
+        self.assumptions_table = read_only_table(self.sections)
         self.assumptions_table.cellDoubleClicked.connect(self._edit_assumption)
-        assumptions_layout = QVBoxLayout(self._assumptions_box)
-        assumptions_layout.addWidget(self.assumptions_table)
+        self.facts_table = read_only_table(self.sections)
+        self.decisions_table = read_only_table(self.sections)
+        self.structure_table = read_only_table(self.sections)
+        self.roll_forwards_table = read_only_table(self.sections)
+        for table in (
+            self.assumptions_table,
+            self.facts_table,
+            self.decisions_table,
+            self.structure_table,
+            self.roll_forwards_table,
+        ):
+            self.sections.addTab(table, "")
 
-        self._decisions_box = QGroupBox(self)
-        self.decisions_table = read_only_table(self._decisions_box)
-        decisions_layout = QVBoxLayout(self._decisions_box)
-        decisions_layout.addWidget(self.decisions_table)
-
-        self._structure_box = QGroupBox(self)
-        self.structure_table = read_only_table(self._structure_box)
-        structure_layout = QVBoxLayout(self._structure_box)
-        structure_layout.addWidget(self.structure_table)
-
+        self.source_note = QLabel()
+        self.source_note.setWordWrap(True)
+        self.edit_button = QPushButton()
+        self.edit_button.clicked.connect(self._edit_selected)
+        self.assumptions_table.currentCellChanged.connect(self._show_source)
+        self.sections.currentChanged.connect(self._show_source)
         self.summary_label = QLabel("", self)
         self.summary_label.setWordWrap(True)
         self.status_label = QLabel("", self)
         self.status_label.setWordWrap(True)
 
-        stated_row = QHBoxLayout()
-        stated_row.addWidget(self._facts_box, 4)
-        stated_row.addWidget(self._decisions_box, 3)
-
         layout = QVBoxLayout(self)
-        layout.addLayout(stated_row, 2)
-        layout.addWidget(self._roll_forwards_box, 1)
-        layout.addWidget(self._assumptions_box, 3)
-        layout.addWidget(self._structure_box, 2)
+        layout.addWidget(self.sections)
+        source = QHBoxLayout()
+        source.addWidget(self.source_note, 1)
+        source.addWidget(self.edit_button)
+        layout.addLayout(source)
         layout.addWidget(self.summary_label)
         layout.addWidget(self.status_label)
 
     def refresh(self, view_model: InspectorViewModel) -> None:
         """Re-render every table from a fresh view model."""
         self._view_model = view_model
-        self._facts_box.setTitle(view_model.facts_heading)
-        self._assumptions_box.setTitle(view_model.assumptions_heading)
-        self._decisions_box.setTitle(view_model.decisions_heading)
+        for table, heading in (
+            (self.assumptions_table, view_model.assumptions_heading),
+            (self.facts_table, view_model.facts_heading),
+            (self.decisions_table, view_model.decisions_heading),
+            (self.structure_table, view_model.structure_heading),
+            (self.roll_forwards_table, view_model.roll_forwards_heading),
+        ):
+            self.sections.setTabText(self.sections.indexOf(table), heading)
+        self.sections.setTabVisible(
+            self.sections.indexOf(self.roll_forwards_table),
+            bool(view_model.roll_forwards),
+        )
         fill_table(
             self.facts_table,
             view_model.facts_columns,
@@ -104,16 +102,14 @@ class InspectorPane(QWidget):
         )
         fill_table(
             self.assumptions_table,
-            view_model.assumptions_columns,
+            view_model.assumptions_columns[:-2],
             [
                 (
                     row.label,
-                    row.value,
-                    row.default_value,
+                    row.rate or row.value,
+                    row.default_rate or row.default_value,
                     row.status,
                     row.usage,
-                    row.source,
-                    row.recorded,
                 )
                 for row in view_model.assumptions
             ],
@@ -123,13 +119,18 @@ class InspectorPane(QWidget):
                 f"{row.description} ({row.key})" for row in view_model.assumptions
             ],
         )
+        self.edit_button.setText(view_model.override_title)
+        self.assumptions_table.horizontalHeader().setSectionResizeMode(
+            0, QHeaderView.ResizeMode.Stretch
+        )
+        if view_model.assumptions and self.assumptions_table.currentRow() < 0:
+            self.assumptions_table.setCurrentCell(0, 0)
+        self._show_source()
         fill_table(
             self.decisions_table,
             view_model.decisions_columns,
             [(row.label, row.value, row.recorded) for row in view_model.decisions],
         )
-        self._roll_forwards_box.setTitle(view_model.roll_forwards_heading)
-        self._roll_forwards_box.setVisible(bool(view_model.roll_forwards))
         fill_table(
             self.roll_forwards_table,
             view_model.roll_forwards_columns,
@@ -138,7 +139,6 @@ class InspectorPane(QWidget):
                 for row in view_model.roll_forwards
             ],
         )
-        self._structure_box.setTitle(view_model.structure_heading)
         fill_table(
             self.structure_table,
             view_model.structure_columns,
@@ -146,6 +146,20 @@ class InspectorPane(QWidget):
         )
         self.summary_label.setText(view_model.summary)
         self.summary_label.setToolTip(view_model.summary_detail)
+
+    def _show_source(self) -> None:
+        """Give the full source its own space outside the table."""
+        row = self.assumptions_table.currentRow()
+        active = self.sections.currentWidget() is self.assumptions_table
+        self.source_note.setVisible(active)
+        self.edit_button.setVisible(active)
+        self.edit_button.setEnabled(row >= 0)
+        self.source_note.setText(
+            self.assumption_row(row).source_note if row >= 0 else ""
+        )
+
+    def _edit_selected(self) -> None:
+        self._edit_assumption(self.assumptions_table.currentRow(), 0)
 
     def assumption_row(self, row_index: int) -> AssumptionRow:
         """The assumption row behind a table row (refresh must have run)."""

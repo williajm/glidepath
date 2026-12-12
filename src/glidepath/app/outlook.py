@@ -69,7 +69,7 @@ _MONTHS_PER_YEAR = 12
 OUTLOOK_HEADING: Final = "Retirement outlook"
 
 OUTLOOK_NO_PLAN_MESSAGE: Final = (
-    "Save facts on the Facts tab before viewing the retirement outlook."
+    "Update the projection in Your plan before viewing the retirement outlook."
 )
 
 NO_OUTLOOK_MESSAGE: Final = (
@@ -579,7 +579,7 @@ def _annuity_income(
 
 NO_SPENDING_SENTENCE: Final = (
     "No annual spending need is entered, so the plan is not tested"
-    " against one — add it under Household spending (Detailed view)."
+    " against one — add it in Your plan under Spending."
 )
 """The card's note for a plan without a spending need (planning §4.13):
 the figures above stand, but the plan is not tested against a need.

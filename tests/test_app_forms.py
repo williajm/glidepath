@@ -1189,15 +1189,21 @@ def _simple_keys(section: SectionSpec, values: dict[str, str]) -> set[str]:
 class TestSimpleView:
     """Simple shows who you are and what you have (planning §4.13)."""
 
-    def test_essential_sections_are_the_person_and_accounts(self) -> None:
-        """Only the person and account sections are essential."""
+    def test_essential_sections_include_spending(self) -> None:
+        """Simple includes spending alongside the person and account sections."""
         form = build_facts_form_view_model()
         essential = {
             section.key
             for section in form.sections
             if section.level is FieldLevel.ESSENTIAL
         }
-        assert essential == {"person", "wrapper", "partner", "partner_wrapper"}
+        assert essential == {
+            "person",
+            "spending",
+            "wrapper",
+            "partner",
+            "partner_wrapper",
+        }
 
     def test_simple_person_fields(self) -> None:
         """DOB, residency, income and retirement age — nothing else."""
@@ -1226,20 +1232,20 @@ class TestSimpleView:
         assert "relief_mechanic" in keys
         assert len(keys) == 5
 
-    def test_simple_shows_nine_fields_with_one_workplace_pension(self) -> None:
-        """The §4.13 count: 4 about you + 5 for the account."""
+    def test_simple_shows_ten_fields_with_one_workplace_pension(self) -> None:
+        """The §4.13 count: 4 about you + 1 spending target + 5 for the account."""
         form = build_facts_form_view_model()
         count = sum(
             len(_simple_keys(section, {"kind": str(WORKPLACE_DC_KIND)}))
-            for section in (form.person, form.wrapper)
+            for section in (form.person, form.spending, form.wrapper)
         )
-        assert count == 9
+        assert count == 10
 
     def test_standard_sections_show_nothing_for_their_own_sake(self) -> None:
-        """Spending, the State Pension and the rest are Detailed only."""
+        """The State Pension and other optional inputs are Detailed only."""
         form = build_facts_form_view_model()
+        assert _simple_keys(form.spending, {}) == {"annual_spending_real"}
         for section in (
-            form.spending,
             form.retirement_income,
             form.state_pension,
             form.db_pension,

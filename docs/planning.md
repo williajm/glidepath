@@ -769,11 +769,11 @@ sections carry a level too. Simple shows the essential fields of
 essential sections; Detailed shows essential and standard, with
 advanced fields behind each section's "More options" as today.
 
-Simple holds only what most people know offhand — who they are and
-what they have:
+Simple includes personal details, spending and savings.
 
 - About you: date of birth, tax residency, target retirement age,
   employment income.
+- Spending is an optional annual after-tax target in today’s money.
 - Each account: kind, balance, your contribution, employer
   contribution — and the tax relief method only for a workplace
   pension, the one kind that permits more than one
@@ -788,17 +788,16 @@ at source only the basic amount (`regions/uk/contributions.py`) — and
 "When can I retire?" needs it.
 Date of birth stays rather than an age because the State Pension age
 and every age gate fall on exact dates. With one workplace pension
-Simple shows 9 fields, against 19 today; with one SIPP, 8. A blank
+Simple shows 10 fields. With one SIPP it shows 9. A blank
 relief method on a kind that permits exactly one (a SIPP: relief at
 source) is filled with that mechanic when parsed, in both views — the
 only legal value, not a guess; a workplace pension with contributions
 but no method is an inline error on the relief field, where the
 engine would otherwise fail the run (`_require_permitted_mechanic`).
 
-Household spending and the State Pension are standard, not
-essential: the spending need is a figure most people have not worked
-out, and the forecast needs a trip to gov.uk — asking for either up
-front is what makes a form feel heavy. Everything outside Simple is
+Spending is optional in Simple so a new user can test affordability
+without changing views. The State Pension forecast stays in Detailed.
+Everything outside Simple is
 standard or advanced, and a hidden field takes only the blank meaning
 the form documents for it, the same in both views: no spending need
 is modelled, the State Pension is the assumed full rate (next
@@ -806,7 +805,7 @@ decision), balances are dated today, an account is named by its kind,
 allocation follows the glide path, retirement income is drawdown only
 on fixed real spending, and no DB pension or annuity purchase is
 modelled. The Simple view says in one line what Detailed adds
-(spending, a State Pension forecast, DB pensions, annuities,
+(a State Pension forecast, DB pensions, annuities,
 withdrawal strategies, statement dates). "Add a partner" stays in
 both views; the partner's sections follow the same levels.
 
@@ -971,6 +970,23 @@ accounts (the grid look this replaces). **Accepted cost:** every new
 field must choose a level; the step layout reworks `FactsEntryPane`
 and its GUI tests; a Simple user with a DB pension or annuity plans
 switches to Detailed to enter them.
+
+### 4.14 Overview and temporary comparisons
+
+Overview opens on the example or the last plan. Update projection
+submits all sections of Your plan. File → Save plan writes the result
+to disk. Assumptions shows one table at a time with the selected
+estimate's source and date. The projection tools, Monte Carlo and
+backtest controls remain in Charts and simulations.
+
+Overview and What if? use the base projection at average returns in
+today's money. Both read balances at the same close as the deterministic
+retirement outlook. A household shortfall takes priority over a spending
+summary. Missing spending never implies success. The quick age comparison
+resolves one temporary override for the first person using the base run
+date. It leaves the household, partner's age, named scenarios, held runs
+and unsaved state unchanged. File exports retain the detailed charts'
+basis and run mode and include only persisted or user-created scenarios.
 
 ## 5. Design
 

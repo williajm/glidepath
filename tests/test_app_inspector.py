@@ -121,7 +121,7 @@ class TestEmptySession:
         view_model = build_inspector_view_model(state)
         assert len(view_model.assumptions) == len(state.assumptions.keys)
         assert all(row.usage == "No projection yet" for row in view_model.assumptions)
-        assert all(row.status == "Shipped default" for row in view_model.assumptions)
+        assert all(row.status == "Glidepath default" for row in view_model.assumptions)
         assert all(row.default_value == "—" for row in view_model.assumptions)
 
     def test_structured_rows_carry_round_trippable_edit_text(self) -> None:
@@ -234,7 +234,7 @@ class TestProjectedSession:
         assert leading == read
         first = view_model.assumptions[0]
         assert first.usage == "Used"
-        assert first.status == "Shipped default"
+        assert first.status == "Glidepath default"
         assert first.source
         assert first.recorded
 
@@ -322,6 +322,9 @@ class TestProjectedSession:
             if row.key == AssumptionKey.INFLATION_CPI.value
         )
         assert row.status == "Your override"
+        assert row.rate == "3%"
+        assert row.default_rate == "2%"
+        assert row.edit_text == "0.03"
         assert row.value == "0.03"
         assert row.default_value == "0.02"
         assert row.recorded == "2026-08-03"

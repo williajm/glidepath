@@ -13,6 +13,7 @@ rows (planning §5.1, issue #70).
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 from glidepath.app.display import (
@@ -20,6 +21,7 @@ from glidepath.app.display import (
     format_date,
     format_money,
     format_recorded,
+    format_share,
     format_value,
     format_wrapper_kind,
 )
@@ -34,8 +36,6 @@ from glidepath.core import (
 )
 
 if TYPE_CHECKING:
-    from decimal import Decimal
-
     from glidepath.app.plan import PlanState
     from glidepath.core import (
         AnnuityPurchase,
@@ -51,7 +51,7 @@ if TYPE_CHECKING:
     )
 
 _STATUS_LABELS: Mapping[Provenance, str] = {
-    Provenance.DEFAULT_ASSUMPTION: "Shipped default",
+    Provenance.DEFAULT_ASSUMPTION: "Glidepath default",
     Provenance.USER_OVERRIDE: "Your override",
     Provenance.SCENARIO_OVERRIDE: "Scenario override",
 }
@@ -141,6 +141,13 @@ class AssumptionRow:
     recorded: str
     structured: bool
     edit_text: str
+    rate: str = ""
+    default_rate: str = ""
+
+    @property
+    def source_note(self) -> str:
+        """The complete source and date for a selected row."""
+        return f"Recorded {self.recorded}  ·  {self.source}"
 
 
 @dataclass(frozen=True)
@@ -183,7 +190,7 @@ def _assumption_row(assumption: Assumption[Any], usage: str) -> AssumptionRow:
     """One assumption as its display row.
 
     The default column repeats the value verbatim whenever nothing is
-    overridden (the status column already says "Shipped default"), so
+    overridden (the status column already says "Glidepath default"), so
     it renders as a dash unless the two differ — compared on the
     underlying values, since long table values format to a truncated
     text that can collide.
@@ -198,7 +205,14 @@ def _assumption_row(assumption: Assumption[Any], usage: str) -> AssumptionRow:
             if isinstance(assumption.default_value, Mapping)
             else format_value(assumption.default_value)
         )
+    is_rate = isinstance(assumption.value, Decimal) and not str(
+        assumption.key.value
+    ).startswith("correlation.")
     return AssumptionRow(
+        rate=format_share(assumption.value) if is_rate else "",
+        default_rate=format_share(assumption.default_value)
+        if is_rate and overridden
+        else "",
         key=str(assumption.key.value),
         label=format_assumption_key(assumption.key.value),
         description=assumption.description,
@@ -411,8 +425,8 @@ def _summary_lines(state: PlanState) -> tuple[str, str]:
         return f"The projection failed: {state.run_error}", ""
     if state.result is None:
         return (
-            "No projection yet: enter your facts and save them. The shipped "
-            "default assumptions below apply until you override them."
+            "No projection yet. Update the projection in Your plan to see "
+            "which assumptions it uses."
         ), ""
     seed = state.result.provenance.seed
     seed_text = "none (deterministic)" if seed is None else str(seed)
@@ -471,7 +485,7 @@ def build_inspector_view_model(state: PlanState) -> InspectorViewModel:
     )
     summary, summary_detail = _summary_lines(state)
     return InspectorViewModel(
-        title="Stated vs assumed",
+        title="Assumptions",
         facts_heading="Facts you stated",
         facts_columns=("Fact", "Value", "As of", "Recorded"),
         facts=facts,
@@ -497,8 +511,8 @@ def build_inspector_view_model(state: PlanState) -> InspectorViewModel:
         structure=_structure_rows(state.household),
         summary=summary,
         summary_detail=summary_detail,
-        override_title="Override assumption",
-        override_prompt="New value (blank restores the shipped default):",
+        override_title="Edit assumption",
+        override_prompt="New value (0.04 means 4%). Blank restores the default.",
         table_override_prompt=(
             "New value — one 'key = value' line per figure, dotted keys for"
             " nested tables (blank restores the shipped default):"

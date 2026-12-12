@@ -65,6 +65,7 @@ from glidepath.app import (
     bar_tooltip,
     chart_table,
     fill_tooltip,
+    overview,
 )
 from glidepath.gui.forms import ScrollSafeComboBox
 from glidepath.gui.style import (
@@ -221,7 +222,7 @@ def tooltip_bar_set(
 
 
 def _apply_chart_chrome(
-    qchart: QChart, x_axis: QBarCategoryAxis, y_axis: QValueAxis
+    qchart: QChart, x_axis: QBarCategoryAxis | QValueAxis, y_axis: QValueAxis
 ) -> None:
     """Dress one chart in the theme's chrome (style module docstring).
 
@@ -425,9 +426,14 @@ class ChartsPane(QWidget):
         top_row.addWidget(self._monte_carlo_box, 1)
         page_layout.addLayout(top_row)
         page_layout.addWidget(self._outlook_box)
-        page_layout.addWidget(self._retirement_box)
-        page_layout.addWidget(self._drawdown_box)
-        page_layout.addWidget(self._backtest_box)
+        self.tools_button = QPushButton(overview.TOOLS)
+        self.tools_button.setCheckable(True)
+        self.tools_button.setObjectName("viewSwitchButton")
+        page_layout.addWidget(self.tools_button, 0, Qt.AlignmentFlag.AlignLeft)
+        for tool in (self._retirement_box, self._drawdown_box, self._backtest_box):
+            page_layout.addWidget(tool)
+            tool.hide()
+            self.tools_button.toggled.connect(tool.setVisible)
         page_layout.addLayout(busy_row)
         page_layout.addWidget(self.allocation_label)
         page_layout.addWidget(self.message_label)

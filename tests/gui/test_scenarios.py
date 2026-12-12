@@ -215,7 +215,9 @@ def shown_tab(window: MainWindow, pane: QWidget) -> None:
     """
     tabs = window.centralWidget()
     assert isinstance(tabs, QTabWidget)
-    tabs.setCurrentWidget(pane)
+    tabs.setCurrentWidget(window.what_if)
+    window.what_if.more.click()
+    assert pane.isVisibleTo(window)
     window.show()
 
 

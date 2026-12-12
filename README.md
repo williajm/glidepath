@@ -28,7 +28,7 @@ nothing is transmitted.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/williajm/glidepath/main/docs/screenshots/charts.png"
-       alt="The charts tab: the Monte Carlo fan chart — nested percentile bands deepening toward the median line — beside the success-rate readout and the retirement-age and backtest cards"
+       alt="Overview showing estimated savings at retirement and total savings by tax year"
        width="800">
 </p>
 
@@ -58,10 +58,10 @@ What it models today (UK, single or couple):
   probability fan chart on its own tab, reproducible from a seed. With
   a de-risking glide path, tax-aware decumulation with optional
   go-go/slow-go/no-go retirement spending multipliers, and annuity
-  purchases entered in the facts form. (The engine also models
-  alternative withdrawal strategies — fixed %, guardrails, natural
-  yield — and tax-free-cash strategies; the app currently runs the
-  fixed-real defaults, with no strategy picker in the UI yet.)
+  purchases in **Your plan**. Detailed view lets you switch between
+  fixed real spending, fixed percentage, guardrails and natural yield.
+- **What if?** — compare a retirement age with your current plan using
+  average returns, without changing your saved inputs.
 - **"When can I retire?"** — a solver for the earliest retirement age
   that sustains a target income (a replacement rate you choose, 66% of
   employment income by default), met deterministically or at a Monte
@@ -77,23 +77,29 @@ What it models today (UK, single or couple):
 
 ## More screenshots
 
-Facts entry — everything on this screen is either a fact you state or
-a choice you make; anything estimated lives in the assumptions
-inspector instead:
+Use **What if?** to compare retiring at 60 and 62 without changing your plan.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/williajm/glidepath/main/docs/screenshots/facts.png"
-       alt="The facts tab: the About you, Household spending, and State pension cards of the entry form, with the example plan's values filled in"
+  <img src="https://raw.githubusercontent.com/williajm/glidepath/main/docs/screenshots/what_if.png"
+       alt="In this example, projected savings at retirement are £50,984 lower at 60 (solid line) than at 62 (dashed line)."
        width="800">
 </p>
 
-Stated vs assumed — the provenance view: the facts you stated, the
-choices in effect, and every assumption the run used with its value,
-default/overridden status, source, and date:
+**Your plan** keeps household spending in Simple view. Switch to
+Detailed for additional pension and retirement income options.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/williajm/glidepath/main/docs/screenshots/facts.png"
+       alt="Your plan showing the example details in Simple view"
+       width="800">
+</p>
+
+**Assumptions** shows the source and date of the selected estimate.
+Use the other sections to check stated facts, decisions and plan structure.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/williajm/glidepath/main/docs/screenshots/stated_vs_assumed.png"
-       alt="The stated-vs-assumed tab: tables of stated facts, choices in effect, assumptions used with sources, and the plan structure"
+       alt="Assumptions showing rates, defaults and the selected row’s source and date"
        width="800">
 </p>
 
@@ -179,24 +185,17 @@ uv run glidepath
 
 The first run from a checkout creates a virtual environment and
 installs the locked dependencies automatically, then launches the
-desktop app. Accept the
-disclaimer and a fresh install
-opens with an example plan already projected, so every tab has
-something to show — replace its values with your own facts, or clear
-the form and start blank. Charts label each bar with the tax year and
-your age and switch between today's money and nominal; Help → "How to
-use glidepath" walks through every tab. Save your plan from the File
-menu as a `.glidepath.json` file you own, stored wherever you choose;
-the next launch reopens your last plan automatically.
+desktop app. After the disclaimer, **Overview** shows a labelled
+example. Choose **Start my plan** to enter your details, or open an
+existing file. **Update projection** applies your edits. **File → Save
+plan** writes a local `.glidepath.json` file wherever you choose.
+Glidepath reopens the last plan on the next launch.
 
 ## User guide
 
-[`docs/getting-started.md`](https://github.com/williajm/glidepath/blob/main/docs/getting-started.md)
-walks through the app step by step: installing on a machine with
-nothing on it, what to gather before you start, entering it on the
-Facts tab, reading the projection, and changing the assumptions behind
-it — the growth rate, inflation, fees, the planning horizon — on the
-Stated vs assumed tab.
+The [getting started guide](https://github.com/williajm/glidepath/blob/main/docs/getting-started.md)
+covers installation, entering your plan, reading the projection,
+comparing retirement ages and adjusting assumptions.
 
 ## Developing
 

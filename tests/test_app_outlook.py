@@ -37,6 +37,7 @@ from glidepath.app.outlook import (
     _state_pension_quote,
     _tax_free_cash,
 )
+from glidepath.app.overview import INVALID_AGE, NO_SPENDING, build_overview, preview_age
 from glidepath.core import (
     ContributionTaxTreatment,
     Decision,
@@ -595,3 +596,78 @@ class TestIncomeGuards:
         )
         quote = _state_pension_quote(ancient, result.provenance)
         assert quote is None
+
+
+class TestOverview:
+    """A short projection stays comparable to the detailed outlook."""
+
+    def test_the_overview_reads_the_same_close_as_the_outlook(self) -> None:
+        """Age, pot, spending test and forecast all come from the plan."""
+        plan = household(state_pension=state_pension_record())
+        state = state_with_household(short_horizon_state(), plan, today=TODAY)
+        summary = build_overview(state)
+        assert summary.amount in build_outlook_panel(state).answer
+        assert "63" in summary.title
+        assert "£12,000" in summary.spending
+        assert "age 65" in summary.spending
+        assert "State Pension forecast" in summary.pensions
+        assert len(summary.balances) == len(summary.years)
+        assert summary.series(base=False).values == summary.balances
+
+    def test_missing_spending_and_assumed_pension_are_explicit(self) -> None:
+        """A pot projection alone must never imply success."""
+        plan = replace(
+            household(state_pension=state_pension_record(None)), spending=None
+        )
+        summary = build_overview(
+            state_with_household(initial_plan_state(), plan, today=TODAY)
+        )
+        assert summary.spending == NO_SPENDING
+        assert "assumed full State Pension" in summary.pensions
+
+    def test_first_shortfall_is_reported_when_assets_are_insufficient(self) -> None:
+        """An unmet target has priority over the final balance."""
+        plan = household(kinds=(), retirement_age=59)
+        state = state_with_household(short_horizon_state(), plan, today=TODAY)
+        summary = build_overview(state)
+        assert "end of this tax year" in summary.title
+        assert "shortfall" in summary.spending
+        assert summary.years[0] in summary.spending
+
+    def test_age_preview_leaves_both_people_and_the_saved_plan_alone(self) -> None:
+        """The partner still determines retirement when the saver stops earlier."""
+        state = state_with_household(
+            short_horizon_state(), couple(with_forecasts=True), today=TODAY
+        )
+        base = build_overview(state)
+        trial = preview_age(state, " 62 ")
+        assert trial.age == "62"
+        assert "ages 63 and 60" in trial.title
+        assert "partner's State Pension forecast" in trial.pensions
+        assert trial.series(base=True).values == base.balances
+        assert build_overview(state) == base
+        assert preview_age(state, "63") == base
+        assert state.scenarios == ()
+
+    @pytest.mark.parametrize("age", ["", "60.5", "56", "999", "lots", "-5", "9" * 5000])
+    def test_invalid_age_returns_the_base_with_an_error(self, age: str) -> None:
+        """Typing an invalid age cannot change the base projection."""
+        state = state_with_household(short_horizon_state(), household(), today=TODAY)
+        assert preview_age(state, age) == replace(
+            build_overview(state), message=INVALID_AGE
+        )
+
+    def test_no_plan_has_no_preview(self) -> None:
+        """There is no comparison without a projection."""
+        empty = preview_age(initial_plan_state(), "60")
+        assert empty.message
+        assert empty.balances == ()
+
+    def test_held_simulations_do_not_change_the_average_projection(self) -> None:
+        """An explicit basis stays consistent across the two overlays."""
+        projected = state_with_household(
+            short_horizon_state(), household(), today=TODAY
+        )
+        held = state_with_monte_carlo(projected, "7", "3", today=TODAY)
+        assert build_overview(held) == build_overview(projected)
+        assert preview_age(held, "64") == preview_age(projected, "64")

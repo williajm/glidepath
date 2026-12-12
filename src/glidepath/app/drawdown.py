@@ -69,7 +69,7 @@ NO_DRAWDOWN_MESSAGE: Final = (
 )
 
 DRAWDOWN_NO_PLAN_MESSAGE: Final = (
-    "Save facts on the Facts tab before asking how much you can draw down."
+    "Update the projection in Your plan before asking how much you can draw down."
 )
 
 DRAWDOWN_AGE_MESSAGE: Final = (

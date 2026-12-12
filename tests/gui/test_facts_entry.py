@@ -897,7 +897,7 @@ class TestSimpleView:
         assert _shown(pane, pane.person_form)
         assert _shown(pane, pane.wrappers)
         assert _shown(pane, pane.wrappers.add_button)
-        assert not _shown(pane, pane.spending_form)
+        assert _shown(pane, pane.spending_form)
         assert not _shown(pane, pane.retirement_income_form)
         assert not _shown(pane, pane.state_pension_form)
         assert not _shown(pane, pane.db_pensions)
@@ -915,7 +915,7 @@ class TestSimpleView:
         assert not form.editor("death_age").isVisibleTo(form)
         assert not form.advanced_toggle.isVisibleTo(form)
 
-    def test_a_standard_section_holding_a_value_shows(self) -> None:
+    def test_spending_shows_only_the_annual_target(self) -> None:
         """Data is never hidden: a spending need shows in Simple."""
         pane = _simple_pane()
         pane.set_form_data(FactsFormData(spending={"annual_spending_real": "24000"}))
@@ -950,11 +950,11 @@ class TestSimpleView:
         """An error on a field Simple hides must still be seen."""
         pane = _simple_pane()
         pane._show_errors(  # noqa: SLF001 - the pane's own error renderer
-            (FormError("spending", None, "annual_spending_real", "bad"),)
+            (FormError("state_pension", None, "forecast_weekly_amount", "bad"),)
         )
-        assert _shown(pane, pane.spending_form)
-        form = pane.spending_form
-        assert form.editor("annual_spending_real").isVisibleTo(form)
+        assert _shown(pane, pane.state_pension_form)
+        form = pane.state_pension_form
+        assert form.editor("forecast_weekly_amount").isVisibleTo(form)
 
     def test_choosing_detailed_shows_everything_and_reports_once(self) -> None:
         """The switch shows every section and reports the user's choice."""
@@ -1108,9 +1108,9 @@ class TestSteps:
         assert pane.current_step == "you"
 
     def test_simple_lists_only_steps_with_something_to_show(self) -> None:
-        """A blank Simple form: you, your accounts, and a partner."""
+        """Spending remains discoverable on a blank plan."""
         pane = _simple_pane()
-        assert _listed(pane) == ["you", "accounts", "partner"]
+        assert _listed(pane) == ["you", "spending", "accounts", "partner"]
         pane.set_form_data(FactsFormData(spending={"annual_spending_real": "24000"}))
         assert _listed(pane) == ["you", "spending", "accounts", "partner"]
 

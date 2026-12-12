@@ -120,7 +120,7 @@ class TestStateWithHousehold:
 
     def test_saved_message_reports_the_outcome(self, projected: PlanState) -> None:
         """The status line distinguishes success from a failed run."""
-        assert "projection run" in facts_saved_message(projected)
+        assert "Projection updated" in facts_saved_message(projected)
         failed = state_with_household(
             initial_plan_state(), household(TaxResidencyId("uk.mars")), today=TODAY
         )
