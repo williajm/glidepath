@@ -4,7 +4,8 @@ These always use a single projection at the assumed average returns.
 The detailed charts retain their independent run mode and money basis.
 """
 
-from dataclasses import dataclass, replace
+from copy import replace
+from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
