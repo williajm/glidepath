@@ -131,8 +131,13 @@ jobs:
             throw "Executable version $($report.version) does not match release $version"
           }
 
-      - name: Build installer and verify upgrade, installed EXE and uninstall
-        run: ./scripts/test_installer.ps1 -Version ($env:GITHUB_REF_NAME.Substring(1))
+      - name: Package the tested executable with Inno Setup
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DAppVersion=$version" scripts/glidepath.iss
+
+      - name: Verify upgrade, installed EXE and uninstall
+        run: ./tests/windows/test_installer.ps1 -Version ($env:GITHUB_REF_NAME.Substring(1))
 
       - name: Upload tested Windows installer, portable executable and licence notices
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

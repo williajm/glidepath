@@ -14,7 +14,7 @@ RELEASES = "https://github.com/williajm/glidepath/releases"
 
 def render_downloads(template: str, tag: str, assets: set[str]) -> str:
     """Prefer the installer, keeping portable-only releases downloadable."""
-    if not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
+    if not re.fullmatch(r"v\d+\.\d+\.\d+", tag, re.ASCII):
         msg = f"Unexpected release tag: {tag}"
         raise ValueError(msg)
     stem = f"glidepath-{tag[1:]}-windows-x64"

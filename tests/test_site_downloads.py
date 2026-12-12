@@ -50,3 +50,5 @@ def test_missing_download_stops_deployment() -> None:
         site_downloads.render_downloads("", "v1.4.0", assets)
     with pytest.raises(ValueError, match="Unexpected release tag"):
         site_downloads.render_downloads("", "v1.4.0/other", assets)
+    with pytest.raises(ValueError, match="Unexpected release tag"):
+        site_downloads.render_downloads("", "v1.4.\N{ARABIC-INDIC DIGIT ZERO}", assets)

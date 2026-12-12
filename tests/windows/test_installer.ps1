@@ -1,4 +1,4 @@
-# Compile and exercise the actual installer on a disposable hosted runner.
+# Exercise a pre-built installer on a disposable hosted runner.
 # PRs supply a test file. Releases supply the smoke-tested portable EXE.
 param(
     [Parameter(Mandatory = $true)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version
@@ -30,8 +30,6 @@ function Invoke-SilentSetup([string]$Executable) {
 }
 
 function Install-TestVersion([string]$Number, [string]$Output) {
-    & $compiler /Qp "/DAppVersion=$Number" "/O$Output" scripts/glidepath.iss
-    if ($LASTEXITCODE -ne 0) { throw "Installer compilation failed for $Number" }
     Invoke-SilentSetup (Join-Path $Output "glidepath-$Number-windows-x64-setup.exe")
     if ((Get-ItemPropertyValue $registration DisplayVersion) -ne $Number) {
         throw "Missing or incorrect Installed apps entry for $Number"
@@ -42,9 +40,14 @@ function Install-TestVersion([string]$Number, [string]$Output) {
 
 # Keep the previous installer outside the release assets. Only its test payload
 # briefly lives alongside the new version, and must be gone before uploading.
-Set-Content -LiteralPath $oldPortable -Value 'Old application payload'
+try {
+    Set-Content -LiteralPath $oldPortable -Value 'Old application payload'
+    & $compiler /Q "/DAppVersion=$oldVersion" "/O$env:RUNNER_TEMP" scripts/glidepath.iss
+    if ($LASTEXITCODE -ne 0) { throw 'Could not build the upgrade fixture' }
+} finally {
+    Remove-Item -LiteralPath $oldPortable
+}
 Install-TestVersion $oldVersion $env:RUNNER_TEMP
-Remove-Item -LiteralPath $oldPortable
 $plan = Join-Path $folder 'sample.glidepath.json'
 Set-Content -LiteralPath $plan -Value '{"example":true}' -NoNewline
 

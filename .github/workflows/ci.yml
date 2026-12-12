@@ -130,11 +130,14 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Test installation, upgrade, shortcut and uninstall with a sample file
+      - name: Compile the installer with a sample payload
         run: |
           New-Item -ItemType Directory -Path windows-release | Out-Null
           Set-Content windows-release/glidepath-1.0.0-windows-x64.exe 'New application payload'
-          ./scripts/test_installer.ps1 -Version 1.0.0
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q /DAppVersion=1.0.0 scripts/glidepath.iss
+
+      - name: Test installation, upgrade, shortcut and uninstall
+        run: ./tests/windows/test_installer.ps1 -Version 1.0.0
 
   # glidepath is a desktop app whose primary platform is Windows; the full
   # test suite (including the offscreen GUI tests and the Windows-specific
