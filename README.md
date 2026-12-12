@@ -77,6 +77,14 @@ What it models today (UK, single or couple):
 
 ## More screenshots
 
+Use **What if?** to compare retiring at 60 and 62 without changing your plan.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/williajm/glidepath/main/docs/screenshots/what_if.png"
+       alt="In this example, projected savings at retirement are £50,984 lower at 60 (solid line) than at 62 (dashed line)."
+       width="800">
+</p>
+
 **Your plan** keeps household spending in Simple view. Switch to
 Detailed for additional pension and retirement income options.
 
